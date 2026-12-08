@@ -17,9 +17,9 @@
   // "100%" vira extenso para a voz não ler "por cento" errado.
   var HOME_TEXT = [
     'Segurança do Trabalho.',
-    'N R cinco. cipa. Comissão Interna de Prevenção de Acidentes e de Assédio.',
-    'Treinamento da N R cinco: como a cipa funciona, como reconhecer e controlar os riscos, investigar acidentes e combater o assédio.',
-    'Quatro módulos completos.',
+    'N R vinte e seis. Sinalização de segurança e produtos químicos.',
+    'Treinamento da N R vinte e seis: cores, rótulo e F D S, riscos e proteção, armazenamento, manuseio, descarte e emergência.',
+    'Três módulos completos.',
     'Toque em iniciar o treinamento.'
   ].join(' ');
 
@@ -57,6 +57,8 @@
       .replace(/[•·▶✓✕×|]/g, ' ')
       .replace(/\s*—\s*/g, ', ')
       .replace(/\bNR-20\b/g, 'N R vinte')
+      .replace(/\bNR-26\b/g, 'N R vinte e seis')
+      .replace(/\bNR 26\b/g, 'N R vinte e seis')
       .replace(/\bNR 20\b/g, 'N R vinte')
       .replace(/\bNR-05\b/g, 'N R zero cinco')
       .replace(/\bNR 05\b/g, 'N R zero cinco')
@@ -78,6 +80,11 @@
       .replace(/\bNR-18\b/g, 'N R dezoito')
       .replace(/\bNR 18\b/g, 'N R dezoito')
       .replace(/\bFDSs\b/g, 'F D S')
+      .replace(/\bGHS\b/g, 'G H S')
+      .replace(/\bIBC\b/g, 'I B C')
+      .replace(/\bPVC\b/g, 'P V C')
+      .replace(/\bONU\b/g, 'O N U')
+      .replace(/\bMTE\b/g, 'M T E')
       .replace(/\bFDS\b/g, 'F D S')
       .replace(/\bGLP\b/g, 'G L P')
       .replace(/\bPAE\b/g, 'P A E')
@@ -245,8 +252,10 @@
     if (!screen) return '';
     var parts = [];
 
-    // vídeo: só avisa o nome. O áudio do próprio vídeo já explica o conteúdo.
+    // vídeo com player: só avisa o nome. Sem player, lê a locução do roteiro.
     if (screen.type === 'video') {
+      var hasPlayer = !!(screen.embed || screen.panda || screen.youtube || screen.video);
+      if (!hasPlayer && screen.transcript) return clean(stripHtml(screen.transcript));
       var nome = clean(screen.title) || 'desta tela';
       return 'Assista ao vídeo ' + nome + ' para avançar para a próxima página.';
     }
@@ -313,8 +322,8 @@
   // o menu tem uma gravação por situação: qual módulo está liberado agora.
   // 0 significa que todos já foram concluídos.
   function menuAudioKey(nextModule, variant) {
-    if (!nextModule) return 'menu-nr05-done';
-    return 'menu-nr05-' + nextModule + '-' + (variant || 'start');
+    if (!nextModule) return 'menu-nr26-done';
+    return 'menu-nr26-' + nextModule + '-' + (variant || 'start');
   }
 
   var MODULE_NUMS = ['', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete'];
@@ -326,7 +335,7 @@
     var n = MODULE_NUMS[moduleId] || String(moduleId);
     var total = MODULE_NUMS[mods.length] || String(mods.length);
     var finished = variant === 'done' || variant === 'done-first';
-    var parts = ['N R cinco. cipa.'];
+    var parts = ['N R vinte e seis. Sinalização de segurança.'];
     if (finished) parts.push('Você finalizou os módulos. Toque para revisar o Módulo ' + n + '.');
     else if (variant === 'review') parts.push('Este módulo já foi concluído. Você pode revisá-lo quando quiser.');
     else parts.push('Um módulo por vez. Ao concluir, o próximo é liberado.');
@@ -341,7 +350,7 @@
   function buildMenuText(session, nextModule) {
     var mods = (session && session.modules) || [];
     var parts = [
-      'N R cinco. cipa.',
+      'N R vinte e seis. Sinalização de segurança.',
       'Um módulo por vez. Ao concluir, o próximo é liberado.'
     ];
     if (nextModule) {
@@ -361,7 +370,7 @@
   }
 
   return {
-    HOME_KEY: 'home-nr05',
+    HOME_KEY: 'home-nr26',
     stripHtml: stripHtml,
     clean: clean,
     buildCatalog: buildCatalog,

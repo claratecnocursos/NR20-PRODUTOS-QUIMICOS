@@ -704,7 +704,10 @@
       </article>`;
   }
 
-  var DEVICE_TONES = { verde: 1, vermelho: 1, marrom: 1, amarelo: 1, azul: 1 };
+  var DEVICE_TONES = {
+    verde: 1, vermelho: 1, marrom: 1, amarelo: 1, azul: 1,
+    'cinza-claro': 1, 'cinza-escuro': 1, preto: 1, laranja: 1, lilas: 1, aluminio: 1, branco: 1
+  };
   function deviceTone(tone) {
     return tone && DEVICE_TONES[tone] ? tone : '';
   }
@@ -767,6 +770,229 @@
             <button type="button" class="qs-devices-arrow" data-qs-dev-next ${items.length < 2 ? 'disabled' : ''} aria-label="Próximo">›</button>
           </div>
           <div class="qs-devices-dots" data-qs-dev-dots aria-hidden="true">${dots}</div>
+        </div>
+      </article>`;
+  }
+
+  var EXPLORE_LAYOUTS = {
+    devices: 1, matrix: 1, ladder: 1, rail: 1, flow: 1, alerts: 1
+  };
+
+  function accentTitle(data) {
+    var title = esc(data.title || '');
+    if (data.accent) title = title.replace(esc(data.accent), '<em>' + esc(data.accent) + '</em>');
+    return title;
+  }
+
+  function paletteHTML(data) {
+    var items = Array.isArray(data.items) ? data.items : [];
+    var first = items[0] || {};
+    var chips = items.map(function (it, i) {
+      var tone = deviceTone(it.tone);
+      return `<button type="button" class="qs-pal-chip${i === 0 ? ' is-on is-seen' : ''}${tone ? ' is-tone-' + tone : ''}" data-qs-pal="${i}" aria-pressed="${i === 0 ? 'true' : 'false'}">
+        <span class="qs-pal-swatch" aria-hidden="true"></span>
+        <b>${esc(it.title || '')}</b>
+      </button>`;
+    }).join('');
+    return `
+      <article class="qs-screen is-content is-palette" data-qs-root data-type="content">
+        <div class="qs-pal${deviceTone(first.tone) ? ' is-tone-' + deviceTone(first.tone) : ''}" data-qs-pal-root>
+          <header class="qs-pal-head">
+            ${data.kicker ? `<span class="qs-pal-pill">${esc(data.kicker)}</span>` : ''}
+            <h2 class="qs-pal-title">${accentTitle(data)}</h2>
+            ${data.body ? `<p class="qs-pal-lead">${esc(data.body)}</p>` : ''}
+          </header>
+          <div class="qs-pal-grid count-${items.length}" data-qs-pal-grid>${chips}</div>
+          <aside class="qs-pal-panel" data-qs-pal-panel>
+            <span class="qs-pal-pipe" aria-hidden="true"><i data-qs-pal-ico>${esc(first.icon || '')}</i></span>
+            <div>
+              <h3 data-qs-pal-title>${esc(first.title || '')}</h3>
+              <p data-qs-pal-text>${esc(first.text || '')}</p>
+            </div>
+            <span class="qs-pal-prog" data-qs-pal-prog>1 / ${items.length}</span>
+          </aside>
+        </div>
+      </article>`;
+  }
+
+  function matrixHTML(data) {
+    var items = Array.isArray(data.items) ? data.items : [];
+    var hero = items[0] || {};
+    var rest = items.slice(1);
+    var rows = rest.map(function (it, i) {
+      return `<button type="button" class="qs-mx-row" data-qs-mx="${i + 1}" aria-expanded="false">
+        <span class="qs-mx-agent">
+          <i aria-hidden="true">${esc(it.icon || '')}</i>
+          <b>${esc(it.title || '')}</b>
+        </span>
+        <span class="qs-mx-link" aria-hidden="true"></span>
+        <span class="qs-mx-effect">
+          <em>revelar</em>
+          <strong>${esc(it.text || '')}</strong>
+        </span>
+      </button>`;
+    }).join('');
+    return `
+      <article class="qs-screen is-content is-matrix" data-qs-root data-type="content">
+        <div class="qs-mx" data-qs-mx-root>
+          <header class="qs-mx-head">
+            ${data.kicker ? `<span class="qs-mx-pill">${esc(data.kicker)}</span>` : ''}
+            <h2 class="qs-mx-title">${accentTitle(data)}</h2>
+            ${data.body ? `<p class="qs-mx-lead">${esc(data.body)}</p>` : ''}
+          </header>
+          <div class="qs-mx-hero" data-qs-mx="0" data-qs-mx-hero>
+            <span class="qs-mx-hero-ico" aria-hidden="true">${esc(hero.icon || '!')}</span>
+            <div>
+              <h3>${esc(hero.title || '')}</h3>
+              <p>${esc(hero.text || '')}</p>
+            </div>
+          </div>
+          <div class="qs-mx-list" data-qs-mx-list>${rows}</div>
+          <p class="qs-mx-hint" data-qs-mx-hint>Toque cada linha para revelar o efeito.</p>
+        </div>
+      </article>`;
+  }
+
+  function ladderHTML(data) {
+    var items = Array.isArray(data.items) ? data.items : [];
+    var rungs = items.map(function (it, i) {
+      return `<button type="button" class="qs-lad-rung" data-qs-lad="${i}" aria-expanded="false" style="--i:${i}">
+        <span class="qs-lad-rank">${esc(it.icon || String(i + 1))}</span>
+        <span class="qs-lad-copy">
+          <b>${esc(it.title || '')}</b>
+          <small>${esc(it.text || '')}</small>
+        </span>
+        <span class="qs-lad-chev" aria-hidden="true">▾</span>
+      </button>`;
+    }).join('');
+    return `
+      <article class="qs-screen is-content is-ladder" data-qs-root data-type="content">
+        <div class="qs-lad" data-qs-lad-root>
+          <header class="qs-lad-head">
+            ${data.kicker ? `<span class="qs-lad-pill">${esc(data.kicker)}</span>` : ''}
+            <h2 class="qs-lad-title">${accentTitle(data)}</h2>
+            ${data.body ? `<p class="qs-lad-lead">${esc(data.body)}</p>` : ''}
+            <div class="qs-lad-axis" aria-hidden="true"><span>Prioridade</span><i></i><span>Último recurso</span></div>
+          </header>
+          <div class="qs-lad-stack" data-qs-lad-stack>${rungs}</div>
+          <p class="qs-lad-hint" data-qs-lad-hint>Abra cada degrau da hierarquia.</p>
+        </div>
+      </article>`;
+  }
+
+  function railHTML(data) {
+    var items = Array.isArray(data.items) ? data.items : [];
+    var first = items[0] || {};
+    var stops = items.map(function (it, i) {
+      return `<button type="button" class="qs-rail-stop${i === 0 ? ' is-on is-seen' : ''}" data-qs-rail="${i}" aria-pressed="${i === 0 ? 'true' : 'false'}">
+        <i>${esc(it.icon || String(i + 1))}</i>
+        <b>${esc(it.title || '')}</b>
+      </button>`;
+    }).join('');
+    return `
+      <article class="qs-screen is-content is-rail" data-qs-root data-type="content">
+        <div class="qs-rail" data-qs-rail-root>
+          <header class="qs-rail-head">
+            ${data.kicker ? `<span class="qs-rail-pill">${esc(data.kicker)}</span>` : ''}
+            <h2 class="qs-rail-title">${accentTitle(data)}</h2>
+            ${data.body ? `<p class="qs-rail-lead">${esc(data.body)}</p>` : ''}
+          </header>
+          <div class="qs-rail-body">
+            <nav class="qs-rail-track" data-qs-rail-track aria-label="Paradas">${stops}</nav>
+            <article class="qs-rail-card" data-qs-rail-card>
+              <span class="qs-rail-n" data-qs-rail-n>01</span>
+              <h3 data-qs-rail-title>${esc(first.title || '')}</h3>
+              <p data-qs-rail-text>${esc(first.text || '')}</p>
+            </article>
+          </div>
+          <p class="qs-rail-hint" data-qs-rail-hint>1 de ${items.length} práticas vistas</p>
+        </div>
+      </article>`;
+  }
+
+  function tilesHTML(data) {
+    var items = Array.isArray(data.items) ? data.items : [];
+    var tiles = items.map(function (it, i) {
+      var tone = deviceTone(it.tone);
+      return `<button type="button" class="qs-tile${tone ? ' is-tone-' + tone : ''}" data-qs-tile="${i}" aria-expanded="false">
+        <span class="qs-tile-face">
+          <i aria-hidden="true">${esc(it.icon || '')}</i>
+          <b>${esc(it.title || '')}</b>
+          <em>abrir</em>
+        </span>
+        <span class="qs-tile-back">
+          <b>${esc(it.title || '')}</b>
+          <p>${esc(it.text || '')}</p>
+        </span>
+      </button>`;
+    }).join('');
+    return `
+      <article class="qs-screen is-content is-tiles" data-qs-root data-type="content">
+        <div class="qs-tiles" data-qs-tiles-root>
+          <header class="qs-tiles-head">
+            ${data.kicker ? `<span class="qs-tiles-pill">${esc(data.kicker)}</span>` : ''}
+            <h2 class="qs-tiles-title">${accentTitle(data)}</h2>
+            ${data.body ? `<p class="qs-tiles-lead">${esc(data.body)}</p>` : ''}
+          </header>
+          <div class="qs-tiles-grid count-${items.length}" data-qs-tiles-grid>${tiles}</div>
+          <p class="qs-tiles-hint" data-qs-tiles-hint>Abra cada classe de produto.</p>
+        </div>
+      </article>`;
+  }
+
+  function flowHTML(data) {
+    var items = Array.isArray(data.items) ? data.items : [];
+    var first = items[0] || {};
+    var steps = items.map(function (it, i) {
+      var tone = deviceTone(it.tone);
+      return `<button type="button" class="qs-flow-step${i === 0 ? ' is-on is-seen' : ''}${tone ? ' is-tone-' + tone : ''}" data-qs-flow="${i}" aria-pressed="${i === 0 ? 'true' : 'false'}">
+        <span class="qs-flow-num">${i + 1}</span>
+        <b>${esc(it.title || '')}</b>
+      </button>`;
+    }).join('');
+    return `
+      <article class="qs-screen is-content is-flow" data-qs-root data-type="content">
+        <div class="qs-flow" data-qs-flow-root>
+          <header class="qs-flow-head">
+            ${data.kicker ? `<span class="qs-flow-pill">${esc(data.kicker)}</span>` : ''}
+            <h2 class="qs-flow-title">${accentTitle(data)}</h2>
+            ${data.body ? `<p class="qs-flow-lead">${esc(data.body)}</p>` : ''}
+          </header>
+          <div class="qs-flow-path" data-qs-flow-path>${steps}</div>
+          <article class="qs-flow-panel" data-qs-flow-panel>
+            <span class="qs-flow-tag" data-qs-flow-tag>${esc(first.icon || '1')}</span>
+            <h3 data-qs-flow-title>${esc(first.title || '')}</h3>
+            <p data-qs-flow-text>${esc(first.text || '')}</p>
+          </article>
+          <p class="qs-flow-hint" data-qs-flow-hint>1 de ${items.length} atividades</p>
+        </div>
+      </article>`;
+  }
+
+  function alertsHTML(data) {
+    var items = Array.isArray(data.items) ? data.items : [];
+    var levels = ['info', 'warn', 'danger', 'ok'];
+    var rows = items.map(function (it, i) {
+      var level = it.level || levels[i % levels.length];
+      return `<button type="button" class="qs-al-row is-${esc(level)}" data-qs-al="${i}" aria-expanded="false">
+        <span class="qs-al-mark" aria-hidden="true">${esc(it.icon || '!')}</span>
+        <span class="qs-al-copy">
+          <b>${esc(it.title || '')}</b>
+          <small>${esc(it.text || '')}</small>
+        </span>
+        <span class="qs-al-open" aria-hidden="true">+</span>
+      </button>`;
+    }).join('');
+    return `
+      <article class="qs-screen is-content is-alerts" data-qs-root data-type="content">
+        <div class="qs-al" data-qs-al-root>
+          <header class="qs-al-head">
+            ${data.kicker ? `<span class="qs-al-pill">${esc(data.kicker)}</span>` : ''}
+            <h2 class="qs-al-title">${accentTitle(data)}</h2>
+            ${data.body ? `<p class="qs-al-lead">${esc(data.body)}</p>` : ''}
+          </header>
+          <div class="qs-al-stack" data-qs-al-stack>${rows}</div>
+          <p class="qs-al-hint" data-qs-al-hint>Abra cada alerta de descarte e emergência.</p>
         </div>
       </article>`;
   }
@@ -1214,6 +1440,27 @@
     }
     if (data.layout === 'devices') {
       return devicesHTML(data);
+    }
+    if (data.layout === 'palette') {
+      return paletteHTML(data);
+    }
+    if (data.layout === 'matrix') {
+      return matrixHTML(data);
+    }
+    if (data.layout === 'ladder') {
+      return ladderHTML(data);
+    }
+    if (data.layout === 'rail') {
+      return railHTML(data);
+    }
+    if (data.layout === 'tiles') {
+      return tilesHTML(data);
+    }
+    if (data.layout === 'flow') {
+      return flowHTML(data);
+    }
+    if (data.layout === 'alerts') {
+      return alertsHTML(data);
     }
     if (data.layout === 'models') {
       return modelsHTML(data);
@@ -1812,10 +2059,14 @@
     }).join('');
 
     return `
-      <article class="qs-screen is-question" data-qs-root data-type="question">
+      <article class="qs-screen is-question${data.image ? ' has-photo' : ''}" data-qs-root data-type="question">
         <div class="qs-timer" aria-hidden="true"><i data-qs-timer></i></div>
         <div class="qs-media qs-media-hero">
           ${mediaHTML(data)}
+          <div class="qs-count" data-qs-count hidden>
+            <b data-qs-count-n></b>
+            <small>s</small>
+          </div>
           <div class="qs-result-banner" data-qs-result role="status" aria-live="polite" hidden>
             <span data-qs-result-text></span>
           </div>
@@ -1948,10 +2199,11 @@
     this.el.addEventListener('click', this._onClick);
 
     var lockedVideo = type === 'video' && !!(this.data.embed || this.data.panda || this.data.video);
+    var layout = this.data && this.data.layout;
     var stepSequence = type === 'content' && !!(this.data && (
-      (Array.isArray(this.data.items) && this.data.items.length && (this.data.steps || this.data.layout === 'devices' || this.data.layout === 'fontes')) ||
-      (this.data.layout === 'board' && Array.isArray(this.data.phases) && this.data.phases.length) ||
-      (this.data.layout === 'dicas' && Array.isArray(this.data.items) && this.data.items.length)
+      (Array.isArray(this.data.items) && this.data.items.length && (this.data.steps || layout === 'fontes' || EXPLORE_LAYOUTS[layout])) ||
+      (layout === 'board' && Array.isArray(this.data.phases) && this.data.phases.length) ||
+      (layout === 'dicas' && Array.isArray(this.data.items) && this.data.items.length)
     ));
     var gated = type === 'question' || type === 'order' || type === 'match' || type === 'sort' || type === 'console' || type === 'reflect' || type === 'compare' || lockedVideo || stepSequence;
     if (!gated) this.state.answered = true;
@@ -1967,6 +2219,13 @@
     if (type === 'console') this._bindConsole();
     if (type === 'content' && this.data && this.data.steps && Array.isArray(this.data.items) && this.data.items.length) this._bindSteps();
     if (type === 'content' && this.data && this.data.layout === 'devices') this._bindDevices();
+    if (type === 'content' && this.data && this.data.layout === 'palette') this._bindPalette();
+    if (type === 'content' && this.data && this.data.layout === 'matrix') this._bindMatrix();
+    if (type === 'content' && this.data && this.data.layout === 'ladder') this._bindLadder();
+    if (type === 'content' && this.data && this.data.layout === 'rail') this._bindRail();
+    if (type === 'content' && this.data && this.data.layout === 'tiles') this._bindTiles();
+    if (type === 'content' && this.data && this.data.layout === 'flow') this._bindFlow();
+    if (type === 'content' && this.data && this.data.layout === 'alerts') this._bindAlerts();
     if (type === 'content' && this.data && this.data.layout === 'board') this._bindBoard();
     if (type === 'content' && this.data && this.data.layout === 'dicas') this._bindDicas();
     if (type === 'content' && this.data && this.data.layout === 'fontes') this._bindFontes();
@@ -2003,7 +2262,19 @@
     this._tTot = total;
     this._tLeft = total;
     var bar = this.el.querySelector('[data-qs-timer]');
+    var countBox = this.el.querySelector('[data-qs-count]');
+    var countN = this.el.querySelector('[data-qs-count-n]');
+    var shown = -1;
     if (bar) bar.style.width = '100%';
+    if (countBox) countBox.hidden = false;
+    function paintCount() {
+      var sec = Math.max(0, Math.ceil(self._tLeft));
+      if (sec === shown) return;
+      shown = sec;
+      if (countN) countN.textContent = String(sec);
+      if (countBox) countBox.classList.toggle('is-low', sec > 0 && sec <= 5);
+    }
+    paintCount();
     this._tick = setInterval(function () {
       if (self.state.answered) {
         self._stopTimer();
@@ -2011,6 +2282,7 @@
       }
       self._tLeft -= 0.1;
       if (bar) bar.style.width = (Math.max(0, self._tLeft / self._tTot) * 100) + '%';
+      paintCount();
       if (self._tLeft <= 0) {
         self._stopTimer();
         self.timesUp();
@@ -2922,9 +3194,7 @@
       if (prev) prev.disabled = i <= 0;
       if (next) next.disabled = i >= total - 1;
       if (root) {
-        ['verde', 'vermelho', 'marrom', 'amarelo', 'azul'].forEach(function (tone) {
-          root.classList.remove('is-tone-' + tone);
-        });
+        root.className = root.className.replace(/\bis-tone-\S+/g, '').replace(/\s+/g, ' ').trim();
         if (deviceTone(it.tone)) root.classList.add('is-tone-' + deviceTone(it.tone));
       }
       if (card) {
@@ -2961,6 +3231,317 @@
       });
     });
     paint();
+  };
+
+  QuestionScreen.prototype._bindPalette = function () {
+    var self = this;
+    var items = (this.data && this.data.items) || [];
+    var root = this.el.querySelector('[data-qs-pal-root]');
+    var chips = Array.prototype.slice.call(this.el.querySelectorAll('[data-qs-pal]'));
+    var ico = this.el.querySelector('[data-qs-pal-ico]');
+    var title = this.el.querySelector('[data-qs-pal-title]');
+    var text = this.el.querySelector('[data-qs-pal-text]');
+    var prog = this.el.querySelector('[data-qs-pal-prog]');
+    var seen = {};
+    var current = 0;
+    var total = items.length;
+
+    function paint(i) {
+      var it = items[i] || {};
+      current = i;
+      seen[i] = 1;
+      if (ico) ico.textContent = it.icon || '';
+      if (title) title.textContent = it.title || '';
+      if (text) text.textContent = it.text || '';
+      if (prog) prog.textContent = (Object.keys(seen).length) + ' / ' + total;
+      if (root) {
+        root.className = root.className.replace(/\bis-tone-\S+/g, '').replace(/\s+/g, ' ').trim();
+        if (deviceTone(it.tone)) root.classList.add('is-tone-' + deviceTone(it.tone));
+      }
+      chips.forEach(function (chip, k) {
+        chip.classList.toggle('is-on', k === i);
+        chip.classList.toggle('is-seen', !!seen[k]);
+        chip.setAttribute('aria-pressed', k === i ? 'true' : 'false');
+      });
+      if (Object.keys(seen).length >= total && !self.state.answered) self._complete({ kind: 'palette' });
+    }
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var i = Number(chip.getAttribute('data-qs-pal'));
+        if (i === current) return;
+        beep('click');
+        paint(i);
+      });
+    });
+    paint(0);
+  };
+
+  QuestionScreen.prototype._bindMatrix = function () {
+    var self = this;
+    var items = (this.data && this.data.items) || [];
+    var hero = this.el.querySelector('[data-qs-mx-hero]');
+    var rows = Array.prototype.slice.call(this.el.querySelectorAll('.qs-mx-row'));
+    var hint = this.el.querySelector('[data-qs-mx-hint]');
+    var seen = { 0: 1 };
+    var total = items.length;
+
+    function update() {
+      var n = Object.keys(seen).length;
+      if (hint) {
+        hint.textContent = n >= total
+          ? 'Todos os efeitos foram revelados. Pode seguir.'
+          : 'Revelados ' + n + ' de ' + total + '. Toque cada linha.';
+      }
+      if (n >= total && !self.state.answered) self._complete({ kind: 'matrix' });
+    }
+
+    if (hero) {
+      hero.classList.add('is-seen');
+      hero.addEventListener('click', function () {
+        seen[0] = 1;
+        update();
+      });
+    }
+
+    rows.forEach(function (row) {
+      row.addEventListener('click', function () {
+        var i = Number(row.getAttribute('data-qs-mx'));
+        var open = row.classList.contains('is-open');
+        rows.forEach(function (r) { r.classList.remove('is-open'); r.setAttribute('aria-expanded', 'false'); });
+        if (!open) {
+          row.classList.add('is-open');
+          row.setAttribute('aria-expanded', 'true');
+        }
+        row.classList.add('is-seen');
+        seen[i] = 1;
+        beep('click');
+        update();
+      });
+    });
+    update();
+  };
+
+  QuestionScreen.prototype._bindLadder = function () {
+    var self = this;
+    var items = (this.data && this.data.items) || [];
+    var rungs = Array.prototype.slice.call(this.el.querySelectorAll('[data-qs-lad]'));
+    var hint = this.el.querySelector('[data-qs-lad-hint]');
+    var seen = {};
+    var total = items.length;
+
+    function update() {
+      var n = Object.keys(seen).length;
+      if (hint) {
+        hint.textContent = n >= total
+          ? 'Hierarquia completa. Pode seguir.'
+          : n + ' de ' + total + ' degraus abertos';
+      }
+      if (n >= total && !self.state.answered) self._complete({ kind: 'ladder' });
+    }
+
+    rungs.forEach(function (rung) {
+      rung.addEventListener('click', function () {
+        var i = Number(rung.getAttribute('data-qs-lad'));
+        var open = rung.classList.contains('is-open');
+        rungs.forEach(function (r) { r.classList.remove('is-open'); r.setAttribute('aria-expanded', 'false'); });
+        if (!open) {
+          rung.classList.add('is-open');
+          rung.setAttribute('aria-expanded', 'true');
+        }
+        rung.classList.add('is-seen');
+        seen[i] = 1;
+        beep('click');
+        update();
+      });
+    });
+  };
+
+  QuestionScreen.prototype._bindRail = function () {
+    var self = this;
+    var items = (this.data && this.data.items) || [];
+    var stops = Array.prototype.slice.call(this.el.querySelectorAll('[data-qs-rail]'));
+    var title = this.el.querySelector('[data-qs-rail-title]');
+    var text = this.el.querySelector('[data-qs-rail-text]');
+    var nEl = this.el.querySelector('[data-qs-rail-n]');
+    var hint = this.el.querySelector('[data-qs-rail-hint]');
+    var card = this.el.querySelector('[data-qs-rail-card]');
+    var seen = {};
+    var current = 0;
+    var total = items.length;
+
+    function paint(i) {
+      var it = items[i] || {};
+      current = i;
+      seen[i] = 1;
+      if (title) title.textContent = it.title || '';
+      if (text) text.textContent = it.text || '';
+      if (nEl) nEl.textContent = String(i + 1).padStart(2, '0');
+      if (hint) {
+        var n = Object.keys(seen).length;
+        hint.textContent = n >= total
+          ? 'Todas as práticas vistas. Pode seguir.'
+          : n + ' de ' + total + ' práticas vistas';
+      }
+      if (card) {
+        card.classList.remove('is-pulse');
+        void card.offsetWidth;
+        card.classList.add('is-pulse');
+      }
+      stops.forEach(function (stop, k) {
+        stop.classList.toggle('is-on', k === i);
+        stop.classList.toggle('is-seen', !!seen[k]);
+        stop.setAttribute('aria-pressed', k === i ? 'true' : 'false');
+      });
+      if (Object.keys(seen).length >= total && !self.state.answered) self._complete({ kind: 'rail' });
+    }
+
+    stops.forEach(function (stop) {
+      stop.addEventListener('click', function () {
+        var i = Number(stop.getAttribute('data-qs-rail'));
+        if (i === current) return;
+        beep('click');
+        paint(i);
+      });
+    });
+    paint(0);
+  };
+
+  QuestionScreen.prototype._bindTiles = function () {
+    var items = (this.data && this.data.items) || [];
+    var tiles = Array.prototype.slice.call(this.el.querySelectorAll('[data-qs-tile]'));
+    var hint = this.el.querySelector('[data-qs-tiles-hint]');
+    var seen = {};
+    var total = items.length;
+
+    function update() {
+      var n = Object.keys(seen).length;
+      if (hint) {
+        hint.textContent = n >= total
+          ? 'Todas as classes abertas. Pode seguir.'
+          : 'Toque para explorar. Pode seguir a qualquer momento · ' + n + ' de ' + total;
+      }
+    }
+
+    tiles.forEach(function (tile) {
+      tile.addEventListener('click', function () {
+        var i = Number(tile.getAttribute('data-qs-tile'));
+        var open = tile.classList.contains('is-open');
+        tiles.forEach(function (t) {
+          if (t !== tile) {
+            t.classList.remove('is-open');
+            t.setAttribute('aria-expanded', 'false');
+          }
+        });
+        if (open) {
+          tile.classList.remove('is-open');
+          tile.setAttribute('aria-expanded', 'false');
+        } else {
+          tile.classList.add('is-open');
+          tile.setAttribute('aria-expanded', 'true');
+        }
+        tile.classList.add('is-seen');
+        var mark = tile.querySelector('.qs-tile-face em');
+        if (mark) mark.textContent = 'visto';
+        seen[i] = 1;
+        beep('click');
+        update();
+      });
+    });
+    if (hint) hint.textContent = 'Toque para explorar. Pode seguir a qualquer momento.';
+  };
+
+  QuestionScreen.prototype._bindFlow = function () {
+    var self = this;
+    var items = (this.data && this.data.items) || [];
+    var steps = Array.prototype.slice.call(this.el.querySelectorAll('[data-qs-flow]'));
+    var tag = this.el.querySelector('[data-qs-flow-tag]');
+    var title = this.el.querySelector('[data-qs-flow-title]');
+    var text = this.el.querySelector('[data-qs-flow-text]');
+    var hint = this.el.querySelector('[data-qs-flow-hint]');
+    var panel = this.el.querySelector('[data-qs-flow-panel]');
+    var seen = {};
+    var current = 0;
+    var total = items.length;
+
+    function paint(i) {
+      var it = items[i] || {};
+      current = i;
+      seen[i] = 1;
+      if (tag) tag.textContent = it.icon || String(i + 1);
+      if (title) title.textContent = it.title || '';
+      if (text) text.textContent = it.text || '';
+      if (hint) {
+        var n = Object.keys(seen).length;
+        hint.textContent = n >= total
+          ? 'Fluxo completo. Pode seguir.'
+          : n + ' de ' + total + ' atividades';
+      }
+      if (panel) {
+        panel.classList.remove('is-pulse');
+        void panel.offsetWidth;
+        panel.classList.add('is-pulse');
+      }
+      steps.forEach(function (step, k) {
+        step.classList.toggle('is-on', k === i);
+        step.classList.toggle('is-seen', !!seen[k]);
+        step.setAttribute('aria-pressed', k === i ? 'true' : 'false');
+      });
+      if (Object.keys(seen).length >= total && !self.state.answered) self._complete({ kind: 'flow' });
+    }
+
+    steps.forEach(function (step) {
+      step.addEventListener('click', function () {
+        var i = Number(step.getAttribute('data-qs-flow'));
+        if (i === current) return;
+        beep('click');
+        paint(i);
+      });
+    });
+    paint(0);
+  };
+
+  QuestionScreen.prototype._bindAlerts = function () {
+    var self = this;
+    var items = (this.data && this.data.items) || [];
+    var rows = Array.prototype.slice.call(this.el.querySelectorAll('[data-qs-al]'));
+    var hint = this.el.querySelector('[data-qs-al-hint]');
+    var seen = {};
+    var total = items.length;
+
+    function update() {
+      var n = Object.keys(seen).length;
+      if (hint) {
+        hint.textContent = n >= total
+          ? 'Todos os alertas abertos. Pode seguir.'
+          : n + ' de ' + total + ' alertas abertos';
+      }
+      if (n >= total && !self.state.answered) self._complete({ kind: 'alerts' });
+    }
+
+    rows.forEach(function (row) {
+      row.addEventListener('click', function () {
+        var i = Number(row.getAttribute('data-qs-al'));
+        var open = row.classList.contains('is-open');
+        rows.forEach(function (r) {
+          if (r !== row) {
+            r.classList.remove('is-open');
+            r.setAttribute('aria-expanded', 'false');
+          }
+        });
+        if (open) {
+          row.classList.remove('is-open');
+          row.setAttribute('aria-expanded', 'false');
+        } else {
+          row.classList.add('is-open');
+          row.setAttribute('aria-expanded', 'true');
+        }
+        row.classList.add('is-seen');
+        seen[i] = 1;
+        beep('click');
+        update();
+      });
+    });
   };
 
   QuestionScreen.prototype._bindSteps = function () {
@@ -3149,7 +3730,10 @@
         var btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'qs-match-item' + (matched[id] ? ' is-matched' : '');
-        btn.textContent = pairs[id].ex;
+        var span = document.createElement('span');
+        span.className = 'qs-match-label';
+        span.textContent = pairs[id].ex;
+        btn.appendChild(span);
         if (matched[id]) btn.disabled = true;
         btn.addEventListener('click', function () { pick('ex', id, btn); });
         exCol.appendChild(btn);
@@ -3158,7 +3742,10 @@
         var btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'qs-match-item' + (matched[id] ? ' is-matched' : '');
-        btn.textContent = pairs[id].body;
+        var span = document.createElement('span');
+        span.className = 'qs-match-label';
+        span.textContent = pairs[id].body;
+        btn.appendChild(span);
         if (matched[id]) btn.disabled = true;
         btn.addEventListener('click', function () { pick('body', id, btn); });
         bodyCol.appendChild(btn);

@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
-  <title>NR 05 — CIPA — TecnoCursos</title>
+  <title>NR 26 — Sinalização de Segurança — TecnoCursos</title>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="question-screen.css?v=nr05-m4-dicas">
+  <link rel="stylesheet" href="question-screen.css?v=nr26-palette-light">
   <style>
     html, body { margin: 0; height: 100%; overflow: hidden; }
   </style>
@@ -28,9 +28,9 @@
       <div class="qs-home-inner">
         <div class="qs-home-card">
           <div class="qs-home-tag">SEGURANÇA DO TRABALHO</div>
-          <h1><em>NR 05</em> — CIPA</h1>
-          <p class="qs-home-nr12">Comissão Interna de Prevenção de Acidentes e de Assédio</p>
-          <p>Treinamento da NR 05: como a CIPA funciona, como reconhecer e controlar os riscos, investigar acidentes e combater o assédio.</p>
+          <h1><em>NR 26</em> — Sinalização de Segurança</h1>
+          <p class="qs-home-nr12">Sinalização de segurança e produtos químicos</p>
+          <p>Treinamento da NR 26: cores, rótulo e FDS, riscos e proteção, armazenamento, manuseio, descarte e emergência.</p>
           <div class="qs-home-badges">
             <div class="qs-home-badge">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -38,7 +38,7 @@
                 <path d="M9 3v2h6V3M9 9h6M9 13h6M9 17h3"/>
               </svg>
               <div>
-                <strong>4 Módulos</strong>
+                <strong>3 Módulos</strong>
                 <span>Conteúdo completo</span>
               </div>
             </div>
@@ -60,7 +60,7 @@
       </div>
       <div class="qs-wave" aria-hidden="true">
         <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
-            <path d="M0,55 C480,10 960,90 1440,40 L1440,100 L0,100 Z" fill="rgba(26, 44, 255, 0.07)" />
+            <path d="M0,55 C480,10 960,90 1440,40 L1440,100 L0,100 Z" fill="rgba(255, 26, 64, 0.07)" />
         </svg>
       </div>
     </section>
@@ -128,7 +128,7 @@
 
     <div class="qs-wave qs-wave-session" id="sessionWave" aria-hidden="true" hidden>
       <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
-        <path d="M0,55 C480,10 960,90 1440,40 L1440,100 L0,100 Z" fill="rgba(56, 189, 248, 0.55)" />
+        <path d="M0,55 C480,10 960,90 1440,40 L1440,100 L0,100 Z" fill="rgba(252, 52, 85, 0.55)" />
       </svg>
     </div>
   </div>
@@ -167,10 +167,10 @@
 
   <audio id="bg-music" loop preload="metadata" aria-hidden="true"></audio>
 
-  <script src="question-screen-data.js?v=nr05-capafinal"></script>
-  <script src="question-screen.js?v=nr05-m4-dicas"></script>
-  <script src="narration-text-qs.js?v=nr05-m1-cipa"></script>
-  <script src="narration-qs.js?v=nr05-home-menu-v1"></script>
+  <script src="question-screen-data.js?v=nr26-pode-5"></script>
+  <script src="question-screen.js?v=nr26-tiles-free"></script>
+  <script src="narration-text-qs.js?v=nr26-v1"></script>
+  <script src="narration-qs.js?v=nr26-v2"></script>
   <script>
 (function () {
   var session = window.QUESTION_SCREEN_SESSION;
@@ -251,7 +251,10 @@
     if (s.layout === 'board' && Array.isArray(s.phases) && s.phases.length) return true;
     if (s.layout === 'dicas' && Array.isArray(s.items) && s.items.length) return true;
     if (!Array.isArray(s.items) || !s.items.length) return false;
-    return !!(s.steps || s.layout === 'devices' || s.layout === 'fontes');
+    var explore = {
+      devices: 1, matrix: 1, ladder: 1, rail: 1, flow: 1, alerts: 1, fontes: 1
+    };
+    return !!(s.steps || explore[s.layout]);
   }
   // vídeo com player: só libera o avanço faltando ~8s para o fim
   function isVideoGate(s) {
@@ -397,13 +400,14 @@
   }
 
   /* Progresso e página atual ficam no navegador, para o F5 continuar de onde parou. */
-  var RESUME_KEY = 'nr05-sessao-aprender-resume';
+  var RESUME_KEY = 'nr26-sessao-aprender-resume';
   var resumeBusy = false;
   var progress = { unlockedUpTo: 0, completed: {} };
   var menuFocus = 0;
   var lastPlayedIndex = -1;
   try { localStorage.removeItem('nr17-sessao-aprender-resume'); } catch (err) {}
   try { localStorage.removeItem('nr11-sessao-aprender-resume'); } catch (err) {}
+  try { localStorage.removeItem('nr05-sessao-aprender-resume'); } catch (err) {}
 
   function saveResume() {
     if (resumeBusy) return;
@@ -548,7 +552,7 @@
   var brandTxt = null;
   var bgMusic = document.getElementById('bg-music');
 
-  if (brandTxt) brandTxt.textContent = (session.meta && session.meta.title) || 'NR 05 — CIPA';
+  if (brandTxt) brandTxt.textContent = (session.meta && session.meta.title) || 'NR 26 — Sinalização de Segurança';
   if (bgMusic) {
     bgMusic.src = (session.meta && session.meta.musicSrc) || 'musica/musica_foco.mp3';
     bgMusic.volume = 0.35;
@@ -837,7 +841,7 @@
     clearAutoAdvance();
     resetQuizState();
     if (qs) { qs.destroy(); qs = null; }
-    if (brandTxt) brandTxt.textContent = (session.meta && session.meta.title) || 'NR 05 — CIPA';
+    if (brandTxt) brandTxt.textContent = (session.meta && session.meta.title) || 'NR 26 — Sinalização de Segurança';
     setChrome(true);
     var i = (focusIndex != null && focusIndex >= 0 && focusIndex < modules.length)
       ? focusIndex
@@ -862,7 +866,7 @@
     }).join('');
     shell.innerHTML =
       '<div class="qs-menu is-single">' +
-        '<p class="qs-menu-brand">' + ((session.meta && session.meta.title) || 'NR 05 — CIPA') + '</p>' +
+        '<p class="qs-menu-brand">' + ((session.meta && session.meta.title) || 'NR 26 — Sinalização de Segurança') + '</p>' +
         '<p class="qs-menu-lead">' + lead + '</p>' +
         '<article class="qs-mod-focus">' +
           '<header class="qs-mod-top">' +

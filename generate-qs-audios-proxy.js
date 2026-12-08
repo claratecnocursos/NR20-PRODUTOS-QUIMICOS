@@ -83,7 +83,7 @@ async function login() {
   return data.token;
 }
 
-async function synthesize(text, token) {
+async function synthesizeViaProxy(text, token) {
   const res = await fetch(`${API_BASE}/api/tts`, {
     method: 'POST',
     headers: {
@@ -92,8 +92,64 @@ async function synthesize(text, token) {
     },
     body: JSON.stringify({ text })
   });
-  if (!res.ok) throw new Error(`TTS falhou (${res.status}): ${await res.text()}`);
+  if (!res.ok) throw new Error(`TTS proxy falhou (${res.status}): ${await res.text()}`);
   return Buffer.from(await res.arrayBuffer());
+}
+
+// Alice (premade). George (britânico) puxa sotaque de Portugal no português.
+// A voz clonada do .env (IVC) exige plano pago — caímos nesta premade.
+const PREMADE_VOICE = 'Xb7hH8MSUJpSbSDYk0k2';
+const DEFAULT_MODEL = 'eleven_flash_v2_5';
+const DEFAULT_LANGUAGE = 'pt';
+
+async function synthesizeViaElevenLabs(text, apiKey, voiceId) {
+  async function once(id) {
+    const model = process.env.ELEVENLABS_MODEL || DEFAULT_MODEL;
+    const payload = {
+      text,
+      model_id: model,
+      voice_settings: {
+        stability: 0.45,
+        similarity_boost: 0.8,
+        style: 0.15,
+        use_speaker_boost: true
+      }
+    };
+    // flash/turbo travam o idioma; multilingual_v2 ignora language_code
+    if (/flash|turbo/i.test(model)) {
+      payload.language_code = process.env.ELEVENLABS_LANGUAGE || DEFAULT_LANGUAGE;
+    }
+
+    const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${id}`, {
+      method: 'POST',
+      headers: {
+        'xi-api-key': apiKey,
+        'Content-Type': 'application/json',
+        Accept: 'audio/mpeg'
+      },
+      body: JSON.stringify(payload)
+    });
+    const body = await res.arrayBuffer();
+    if (!res.ok) {
+      const details = Buffer.from(body).toString('utf8');
+      const err = new Error(`ElevenLabs ${res.status}: ${details}`);
+      err.details = details;
+      throw err;
+    }
+    return Buffer.from(body);
+  }
+
+  try {
+    return await once(voiceId);
+  } catch (error) {
+    const canFallback = voiceId !== PREMADE_VOICE &&
+      /ivc_not_permitted|subscription_required|free_users_not_allowed|voice_not_found/.test(error.details || '');
+    if (canFallback) {
+      console.warn(`(voz ${voiceId} indisponível; usando Alice + pt-BR)`);
+      return once(PREMADE_VOICE);
+    }
+    throw error;
+  }
 }
 
 async function main() {
@@ -103,8 +159,13 @@ async function main() {
     console.error('Informe --module=N ou ids. Ex.: node generate-qs-audios-proxy.js --module=1');
     process.exit(1);
   }
-  if (!options.dryRun && (!process.env.AUTH_USERNAME || !process.env.AUTH_PASSWORD)) {
-    console.error('Defina AUTH_USERNAME e AUTH_PASSWORD no .env');
+
+  const elevenKey = process.env.ELEVENLABS_API_KEY || '';
+  // Clone IVC do .env não roda neste plano — Alice + pt entrega português do Brasil limpo.
+  const voiceId = process.env.ELEVENLABS_FORCE_VOICE || PREMADE_VOICE;
+  const canProxy = !!(process.env.AUTH_USERNAME && process.env.AUTH_PASSWORD);
+  if (!options.dryRun && !elevenKey && !canProxy) {
+    console.error('Defina ELEVENLABS_API_KEY ou AUTH_USERNAME/AUTH_PASSWORD no .env');
     process.exit(1);
   }
 
@@ -125,15 +186,24 @@ async function main() {
     return;
   }
 
-  console.log('\nAutenticando no proxy...');
-  const token = await login();
-  console.log('Login ok.\n');
+  let token = null;
+  let mode = 'elevenlabs';
+  if (elevenKey) {
+    console.log('\nUsando ElevenLabs direto.\n');
+  } else {
+    console.log('\nAutenticando no proxy...');
+    token = await login();
+    mode = 'proxy';
+    console.log('Login ok.\n');
+  }
 
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
   for (const slide of slides) {
     process.stdout.write(`▶ ${slide.id}... `);
     try {
-      const audio = await synthesize(slide.text, token);
+      const audio = mode === 'elevenlabs'
+        ? await synthesizeViaElevenLabs(slide.text, elevenKey, voiceId)
+        : await synthesizeViaProxy(slide.text, token);
       const outputPath = path.join(ROOT, slide.file);
       fs.writeFileSync(outputPath, audio);
       console.log(`ok (${audio.length} bytes) -> ${slide.file}`);

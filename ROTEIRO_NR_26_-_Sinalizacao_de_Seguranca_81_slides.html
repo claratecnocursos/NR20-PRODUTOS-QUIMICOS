@@ -1,0 +1,490 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Roteiro NR 26 · Sinalização de Segurança</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: menu lateral fixo com módulos + coluna de telas em cartões; paleta verde-musgo e coral */
+:root{
+  --video:#A9C46C;
+  --bg:#1B2418; --surface:#141C12; --surface-2:#2A3826; --ink:#F2F1E8; --muted:#B7C0A8; --line:#3E5236;
+  --accent:#FF7F66; --accent-ink:#1B2418;
+  --conteudo:#FF7F66; --pergunta:#FFB066; --duelo:#8FB8A0; --resumo:#A9C46C; --capa:#D6E2B0;
+  --lac-bg:#3D3410; --lac-line:#C9A52A; --lac-ink:#F6E3A0;
+  --ok:#8EE3B0; --ok-bg:#12352F; --code:#10160E;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 22px -14px rgba(0,0,0,.6);
+  color-scheme:dark;
+  --f-display:'Bricolage Grotesque','Segoe UI',sans-serif; --f-body:'Archivo','Segoe UI',sans-serif; --f-mono:'IBM Plex Mono',Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{display:grid;grid-template-columns:290px minmax(0,1fr);max-width:1360px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media(max-width:920px){.wrap{grid-template-columns:1fr}}
+.side{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;padding:28px 18px 32px 0;border-right:1px solid var(--line)}
+@media(max-width:920px){.side{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line);padding:22px 0}}
+.brand{font:700 11px var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.side h1{font:700 19px/1.2 var(--f-display);margin:6px 0 18px;text-wrap:balance}
+.side .mh{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:16px 0 4px}
+.side a{display:flex;gap:8px;align-items:center;text-decoration:none;color:var(--ink);font-size:14px;padding:5px 8px;border-radius:6px}
+.side a:hover,.side a:focus-visible{background:var(--surface-2);outline:none}
+.side a{align-items:flex-start}
+.side a b{font:700 11px var(--f-mono);color:var(--accent);min-width:64px;padding-top:3px;flex:none}
+.nt.texto{background:var(--capa)}
+.tela.conteudo{border-left:5px solid var(--conteudo)}
+.nt{font:700 9.5px var(--f-body);letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-left:auto;white-space:nowrap;flex:none;color:var(--accent-ink)}
+.nt.video{background:var(--video)}.nt.interativo{background:var(--pergunta)}.nt.capa{background:var(--capa)}.nt.resumo{background:var(--resumo)}
+main{padding:40px 0 90px 40px;min-width:0}
+@media(max-width:920px){main{padding:28px 0 70px}}
+.eyebrow{font:700 12px var(--f-body);letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
+h1.t{font:800 clamp(30px,4.6vw,46px)/1.05 var(--f-display);margin:8px 0 14px;text-wrap:balance;letter-spacing:-.01em}
+.sub{color:var(--muted);max-width:68ch;margin:0 0 22px;font-size:17px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:96px}
+.stat b{display:block;font:700 26px/1 var(--f-display);font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:18px}
+.box h2{font:700 13px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.box ul{margin:0;padding-left:1.15em}.box li{margin-bottom:6px;max-width:82ch}
+.pend{background:var(--lac-bg);border-color:var(--lac-line);color:var(--lac-ink)}
+.pend h2{color:var(--lac-ink)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 8px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:10px 0;z-index:5}
+.chip{font:600 13px var(--f-body);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 13px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section.mod{margin-top:54px;scroll-margin-top:60px}
+.mh2{display:flex;gap:14px;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:8px;flex-wrap:wrap}
+.mh2 .n{font:800 38px/1 var(--f-display);color:var(--accent)}
+.mh2 h2{font:700 24px var(--f-display);margin:0;flex:1;min-width:200px;text-wrap:balance}
+.mh2 .c{font:500 12px var(--f-mono);color:var(--muted);white-space:nowrap}
+.md{color:var(--muted);margin:0 0 22px;max-width:76ch}
+.tela{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:14px;box-shadow:var(--shadow);scroll-margin-top:70px;min-width:0}
+.top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.num{font:700 13px var(--f-mono);color:var(--muted)}
+.tag{font:700 11px var(--f-body);letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px;color:var(--accent-ink);background:var(--conteudo);white-space:nowrap}
+.tag.pergunta{background:var(--pergunta)}.tag.duelo{background:var(--duelo)}.tag.resumo{background:var(--resumo)}.tag.capa{background:var(--capa)}.tag.video{background:var(--video)}
+.tela.pergunta{border-left:5px solid var(--pergunta)}.tela.duelo{border-left:5px solid var(--duelo)}.tela.resumo{border-left:5px solid var(--resumo)}.tela.capa{border-left:5px solid var(--capa)}.tela.video{border-left:5px solid var(--video)}
+.tela h3{font:700 20px/1.25 var(--f-display);margin:2px 0 10px;text-wrap:balance}
+.tx{margin:0;padding-left:1.15em;max-width:74ch}.tx li{margin-bottom:6px}
+.img{margin-top:14px;background:var(--surface-2);border-radius:8px;padding:11px 14px;font-size:14.5px}
+.img b{display:block;font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.enun{font-weight:600;font-size:17px;margin:0 0 10px;max-width:70ch}
+.ops{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.ops li{border:1px solid var(--line);border-radius:8px;padding:9px 12px;display:flex;gap:10px;align-items:baseline}
+.ops li i{font:700 12px var(--f-mono);font-style:normal;color:var(--muted)}
+.ops li.ok{background:var(--ok-bg);border-color:var(--ok)}
+.ops li.ok::after{content:"Gabarito";margin-left:auto;font:700 11px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--ok)}
+.ex{margin-top:10px;font-size:14.5px;color:var(--muted);max-width:72ch}.ex b{color:var(--ink)}
+.lac{margin-top:12px;background:var(--lac-bg);border:1px dashed var(--lac-line);color:var(--lac-ink);border-radius:8px;padding:9px 13px;font-size:14.5px}
+.duel{display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:d}
+.duel li{border:1px solid var(--line);border-radius:8px;padding:10px 14px;counter-increment:d}
+.duel li::before{content:counter(d) ". ";font:700 13px var(--f-mono);color:var(--muted)}
+.duel .v{float:right;font:700 11px var(--f-body);letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:999px;margin-left:10px}
+.v.c{background:var(--ok-bg);color:var(--ok)}.v.e{background:var(--lac-bg);color:var(--lac-ink)}
+.duel small{display:block;color:var(--muted);margin-top:4px;font-size:14px}
+.vmeta{font:500 13px var(--f-mono);color:var(--video);margin:0 0 6px;display:flex;gap:14px;flex-wrap:wrap}.vmeta b{color:var(--ink)}
+.fm{font:700 11px var(--f-body);letter-spacing:.05em;text-transform:uppercase;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.fm.novo{border-color:var(--pergunta);color:var(--pergunta)}.fm.seg{border-color:var(--video);color:var(--video)}
+.estilo{font-size:14px;color:var(--muted);font-style:italic;margin:0 0 12px;max-width:74ch}
+.blocos{display:grid;gap:10px}
+.bl{background:var(--surface-2);border-radius:10px;padding:13px 15px;display:grid;gap:9px;min-width:0}
+.bl-l{font:800 11px var(--f-body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.fala{border-left:3px solid var(--video);background:rgba(127,209,255,.12);border-radius:6px;padding:8px 12px}
+.fala .bl-l{color:var(--video)}
+.fala p{margin:0 0 4px;font-size:15.5px;max-width:76ch}.fala p:last-child{margin:0}
+.fala em{font:500 11px var(--f-mono);font-style:normal;color:var(--muted);margin-left:6px;white-space:nowrap}
+.bl p.c,.bl p.tl{margin:0;font-size:14.5px;max-width:80ch}
+.bl .tl{color:var(--ink)}
+.cn{border-top:1px solid var(--line);padding-top:8px}
+.mk{display:inline-block;font:700 11px var(--f-mono);background:var(--video);color:var(--accent-ink);border-radius:4px;padding:0 6px;margin-right:2px}
+.locu{border-left:3px solid var(--video);background:rgba(127,209,255,.12)}
+.lc{margin:0;font-size:16.5px;line-height:1.75;max-width:82ch}
+.cenas-h{font:800 12px var(--f-body);letter-spacing:.05em;text-transform:uppercase;color:var(--video);margin-top:8px}
+.cena-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.cena-tp{font:700 10.5px var(--f-body);letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:999px;color:var(--accent-ink)}
+.cena-tp.real{background:var(--video)}.cena-tp.anim{background:var(--pergunta)}
+.gp-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:4px 0 5px}
+.gp-rot{font:500 10.5px var(--f-mono);text-transform:uppercase;letter-spacing:.04em;color:var(--accent)}
+.gp pre{margin:0;background:var(--code);border-radius:7px;padding:11px 13px;font:400 12.5px/1.55 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere;max-height:230px;overflow:auto;color:var(--ink)}
+button.cp{font:700 12px var(--f-body);padding:6px 12px;border-radius:7px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+button.cp:hover{background:var(--accent);color:var(--accent-ink)}button.cp.ok{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.cp:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.mdesc{color:var(--muted);font-size:14.5px;margin:0 0 12px;max-width:74ch}
+.kq{background:var(--surface-2);border-radius:10px;padding:13px 15px;margin-bottom:10px}
+.kq-h{font:700 11px var(--f-body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:560px){.kgrid{grid-template-columns:1fr}}
+.kt{display:flex;gap:9px;align-items:baseline;padding:10px 12px;border-radius:8px;font-weight:600;font-size:14.5px;color:var(--accent-ink);min-width:0}
+.kt span{font-size:13px;flex:none;opacity:.8}
+.kt.t1{background:var(--pergunta)}.kt.t2{background:var(--duelo)}.kt.t3{background:var(--video)}.kt.t4{background:var(--accent)}
+.kt.ok{box-shadow:inset 0 0 0 3px var(--ink)}
+.kt.ok::after{content:"Gabarito";margin-left:auto;font:800 10px var(--f-body);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.sbtn{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 6px}
+.sb{flex:1;min-width:140px;text-align:center;padding:9px 10px;border-radius:8px;font:800 12px var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--accent-ink);opacity:.55}
+.sb.a{background:var(--duelo)}.sb.b{background:var(--pergunta)}
+.sb.ok{opacity:1;box-shadow:inset 0 0 0 3px var(--ink)}
+.seqo{margin:0;padding-left:1.6em;display:grid;gap:6px;max-width:80ch}
+.seqo li{background:var(--surface-2);border-radius:8px;padding:8px 12px 8px 6px}
+.seqo li::marker{font:700 13px var(--f-mono);color:var(--accent)}
+.seqo.err small{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+.lig{display:grid;gap:8px}
+.lg{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.6fr);gap:10px;align-items:center}
+.lg span{background:var(--surface-2);border-radius:8px;padding:8px 12px;font-size:14.5px}
+.lg i{font-style:normal;color:var(--accent);font-weight:700}
+@media(max-width:560px){.lg{grid-template-columns:1fr}.lg i{display:none}}
+.clf{display:grid;gap:10px}
+.cl{background:var(--surface-2);border-radius:10px;padding:11px 14px}
+.cl b{display:block;font:700 13px var(--f-body);color:var(--accent);margin-bottom:6px}
+.cl div{display:flex;flex-wrap:wrap;gap:6px}
+.chp{border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:13.5px}
+footer{margin-top:60px;color:var(--muted);font-size:13px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<div class="wrap">
+<aside class="side"><div class="brand">TecnoCursos · NR 26</div><h1>Roteiro NR 26 · Sinalização de Segurança</h1><nav id="nav"></nav></aside>
+<main>
+  <div class="eyebrow">Etapas 2 e 3 · Roteiro, locução e prompts</div>
+  <h1 class="t">NR 26 — Sinalização de Segurança e Produtos Químicos</h1>
+  <p class="sub">Roteiro tela a tela feito só com o conteúdo do PDF de 81 slides, em três módulos. Os vídeos são curtos e explicam o essencial; as listas longas (tabela de cores, elementos do rótulo, boas práticas de armazenamento, cuidados por tipo de produto) ficam nas telas de conteúdo, para consulta. Cada módulo fecha com uma atividade de uma única modalidade.</p>
+  <div class="stats" id="stats"></div>
+
+  <div class="box"><h2>Como ler este roteiro</h2><ul>
+    <li><b>Vídeos:</b> cada um traz a <b>locução</b> corrida, com a marca <span class="mk">▶ 1</span> no ponto em que cada cena entra. Abaixo vêm as cenas, com o que aparece na tela e o <b>prompt de imagem</b>, a <b>busca em banco de imagens</b> e o <b>prompt de animação</b> de quatro segundos (Google Flow/Veo), cada um completo e com botão de copiar. Cada trecho de fala cabe em até oito segundos.</li>
+    <li><b>Instrutor:</b> a descrição dele está repetida em todo prompt. Use a mesma imagem de referência em todas as gerações para ele ficar igual.</li>
+    <li><b>Formato:</b> <span class="fm seg">formato padrão</span> é o instrutor falando para a câmera, com cenas de apoio entre as falas.</li>
+    <li><b>Falas:</b> números por extenso e siglas separadas por letra (“F D S”, “G H S”, “E P I”), para a voz pronunciar certo. As telas podem trazer algarismos.</li>
+    <li><b>Instrutor:</b> da TecnoCursos, fala de fora (“a empresa”, “você”), nunca “nós”.</li>
+    <li><b>Cenas de apoio:</b> fábrica com linha de produção, almoxarifado, depósito de produtos químicos, área de diluição e pátio de tanques. Pessoas diversas, uniforme operacional sem logo, calçado de segurança e E P I conforme a tarefa (luva nitrílica e óculos no manuseio de químicos; respirador e avental na diluição; capacete no pátio). Nenhuma cena de acidente nem de sangue. Braços ao lado do corpo ou mãos na altura da cintura. Ninguém invadindo a borda do quadro.</li>
+    <li><b>Imagens do PDF:</b> onde o PDF já tem a tabela, o desenho ou o esquema, a cena diz “Usar imagem do PDF” com o número do slide, e não tem prompt de imagem. Os arquivos estão na pasta <b>imagens-do-pdf</b> (slide-01 a slide-81).</li>
+    <li><b>Telas de conteúdo:</b> entram logo depois do vídeo do mesmo assunto, com o texto essencial do PDF para consultar e a imagem do slide.</li>
+    <li><b>Ordem de cada módulo:</b> capa, vídeos com as telas de conteúdo e, no final, a atividade do módulo. Cada módulo tem uma única modalidade: M1 Contra o Relógio, M2 Ligue as Colunas e M3 Pode ou Não Pode. O vídeo de encerramento fecha o último módulo.</li>
+    <li><b>Atividades:</b> todas têm gabarito e usam só o conteúdo do PDF. A pontuação por velocidade e acerto e a nota mínima para avançar ainda precisam ser definidas.</li>
+    <li><b>Caixas amarelas tracejadas</b> são dúvidas do PDF. Nada foi inventado: onde o material está desatualizado, trocado ou vago, a dúvida está marcada no vídeo ou na tela.</li>
+  </ul></div>
+
+  <div class="box pend"><h2>Pontos para o SESMT já marcados (a lista final vem na etapa 4)</h2><ul id="pend"></ul></div>
+
+  <div class="filters" id="filters" role="group" aria-label="Filtrar por tipo de tela"></div>
+  <div id="mods"></div>
+  <footer>Fonte: “NR - 26 - Sinalização de Segurança - Produtos Químicos - FEMSA 81 slide.pdf”. O texto e as imagens dos 81 slides foram lidos por inteiro. As imagens estão na pasta imagens-do-pdf.</footer>
+</main></div>
+
+<script>
+var INSTR="Instrutor da TecnoCursos (mesmo enquadramento e tamanho em todas as capas de módulo), ";
+function B(f,c,t){return {f:f,c:c,t:t}}
+function V(t,sec,fmt,estilo,blocos,lac){return {k:"video",t:t,sec:sec,fmt:fmt,estilo:estilo,b:blocos,lac:lac||[]}}
+function CAPA(ti,cena,tx){return {k:"capa",ti:ti,tx:tx||[],im:INSTR+cena}}
+
+var MODS=[
+/* ================= MÓDULO 1 ================= */
+{nome:"Sinalização e identificação dos produtos químicos",desc:"O que a NR 26 exige, as cores de segurança e das tubulações, a classificação pelo GHS, o rótulo, os pictogramas, o diamante de Hommel e a FDS (slides 1 a 10 e 49 a 62).",
+telas:[
+CAPA("Módulo 1 · Sinalização e identificação dos produtos químicos","em pé na área de produção de uma fábrica, com tubulações coloridas desfocadas ao fundo, luz branca de manhã, mãos na altura da cintura."),
+V("Abertura: a NR 26 e a sinalização por cor",0,"seg","O instrutor fala direto para a câmera. A tabela de cores de tubulação do PDF entra no meio do vídeo.",[
+ B(["Nenhum trabalho é tão urgente que não possa ser planejado e feito com segurança.","E o risco cresce quando a pessoa se acostuma com o perigo e passa a ignorá-lo."],"O instrutor na área de produção, falando para a câmera.","Nenhum trabalho é tão urgente que não possa ser feito com segurança."),
+ B(["Este é o treinamento da NR vinte e seis, que trata da sinalização e da identificação de segurança.","Ela vale para todos os locais de trabalho e teve a última atualização em dois mil e vinte e dois."],"O instrutor para a câmera.","NR 26 · Sinalização e identificação de segurança."),
+ B(["As cores avisam sobre perigos e riscos: identificam equipamentos de segurança, delimitam áreas e identificam tubulações.","Elas seguem as normas técnicas oficiais."],"Cena de apoio: corredor da fábrica com faixas amarelas no piso, extintor sinalizado na parede e tubulações pintadas em cores diferentes no teto. Sem pessoas.","Cores: equipamentos · áreas · tubulações."),
+ B(["Nas tubulações, vermelho é rede de incêndio, azul é ar comprimido, verde é água e laranja, ácidos.","Lilás indica alcalinos, cinza-escuro, eletricidade, e preto, inflamáveis e combustíveis de alta viscosidade."],"Cena de apoio animada: tabela com as cores das tubulações.","Cores das tubulações."),
+ B(["Mas atenção: a cor não substitui as outras formas de prevenção.","E deve ser usada o mínimo possível, para não causar distração, confusão e fadiga."],"Plano fechado do instrutor.","A cor não dispensa outras medidas · uso reduzido.")
+],["O PDF só traz a tabela de cores das tubulações (slide 55). As cores para equipamentos e áreas não têm tabela própria no material."]),
+V("Classificação GHS e rotulagem",0,"seg","O instrutor fala para a câmera. Cenas de apoio mostram o rótulo e a conferência no almoxarifado.",[
+ B(["Todo produto químico usado no trabalho deve ser classificado quanto aos perigos para a segurança e a saúde.","A classificação segue o G H S, o Sistema Globalmente Harmonizado da ONU."],"O instrutor para a câmera.","Classificação pelo GHS (ONU)."),
+ B(["Ela se baseia numa lista harmonizada ou em ensaios.","Sem lista nacional, pode ser usada uma lista internacional."],"O instrutor para a câmera.","Lista harmonizada · ensaios · lista internacional."),
+ B(["O rótulo de um produto perigoso traz seis elementos: identificação e composição, pictograma e palavra de advertência,","frases de perigo, frases de precaução e informações suplementares."],"Cena de apoio animada: rótulo de embalagem com seis áreas que se acendem uma a uma.","Os 6 elementos do rótulo."),
+ B(["Na identificação vão o nome comercial, a aplicação, o lote e os pesos bruto e líquido,","além do telefone de emergência e dos dados da empresa."],"Cena de apoio: close de uma bombona branca de produto químico numa prateleira do almoxarifado, com rótulo de perigo sem texto legível.","Nome · Aplicação · Lote · Pesos · Telefone · Empresa."),
+ B(["O almoxarifado garante que todo produto recebido esteja rotulado, com o diamante de Hommel, antes de ir para as áreas.","E cada área de armazenamento tem a sua placa de identificação."],"Cena de apoio: almoxarife de luvas conferindo o rótulo de uma bombona sobre uma bancada, com uma placa de área na parede ao fundo.","Almoxarifado: rótulo e diamante de Hommel.")
+]),
+V("Pictogramas e diamante de Hommel",0,"seg","O instrutor fala para a câmera. Os pictogramas e o diamante de Hommel vêm do PDF.",[
+ B(["O pictograma é um losango vermelho com fundo branco,","que mostra o efeito nocivo do produto na saúde ou no ambiente."],"O instrutor para a câmera.","Pictograma: losango vermelho, fundo branco."),
+ B(["A caveira indica toxicidade aguda. O ponto de exclamação, outros perigos à saúde.","E a silhueta humana com uma estrela no peito, um sério problema de saúde."],"Cena de apoio animada: pictogramas de perigo em losangos vermelhos, entrando um a um.","Caveira · Exclamação · Perigo para a saúde."),
+ B(["A chama indica inflamável, e a chama sobre um círculo, oxidante.","A corrosão indica corrosivo, e a árvore com o peixe, perigo para o meio ambiente."],"O instrutor para a câmera.","Chama · Chama sobre círculo · Corrosão · Meio ambiente."),
+ B(["O diamante de Hommel usa quatro cores, com graus de zero, o menor risco, a quatro, o maior.","Azul é risco à saúde, vermelho é risco de incêndio, amarelo é reatividade e branco, riscos específicos."],"Cena de apoio animada: diamante dividido em quatro losangos azul, vermelho, amarelo e branco, com números de 0 a 4.","Azul saúde · Vermelho incêndio · Amarelo reatividade · Branco específicos."),
+ B(["Ele é usado na proteção contra incêndios."],"Plano fechado do instrutor.","Diamante de Hommel: proteção contra incêndios.")
+],["Slide 56: o PDF mostra 7 dos 9 pictogramas do GHS. Explosivo e gás sob pressão só aparecem na imagem do slide 53 e ficaram fora da fala. Confirmar se devem entrar.","Os vídeos dos slides 57 (classes de produtos perigosos) e 61 (diamante de Hommel) são vídeos externos e ficaram fora."]),
+V("Ficha com Dados de Segurança",0,"seg","O instrutor fala para a câmera. Uma cena de apoio mostra a FDS disponível na área.",[
+ B(["Todo produto classificado como perigoso precisa ter a F D S, a Ficha com Dados de Segurança.","Quem elabora é o fabricante, ou o fornecedor, no caso de importação, no formato do G H S."],"O instrutor para a câmera.","FDS: elaborada pelo fabricante ou fornecedor."),
+ B(["Nas misturas, a ficha informa o nome e a concentração das substâncias perigosas acima dos limites do G H S,","e das que têm limite de exposição ocupacional."],"O instrutor para a câmera.","Misturas: nome e concentração."),
+ B(["A F D S também vale para produto não classificado como perigoso, se o seu uso gerar riscos aos trabalhadores.","O objetivo é o uso seguro, incluindo o transporte e o descarte das embalagens."],"Cena de apoio: pasta amarela de FDS presa na parede ao lado de uma área de produtos químicos; um colaborador de óculos e luvas de pé diante dela, com as mãos na altura da cintura.","FDS: uso, transporte e descarte seguros."),
+ B(["Na empresa, a F D S fica perto dos produtos perigosos e é revisada, no máximo, a cada cinco anos.","Leia também a ficha de emergência, o rótulo, a literatura técnica e os procedimentos."],"Cena de apoio animada: documentos de comunicação de segurança lado a lado: ficha, rótulo, frasco e pasta de FDS.","FDS revisada a cada 5 anos · Leia os documentos.")
+])
+]},
+/* ================= MÓDULO 2 ================= */
+{nome:"Riscos, danos e proteção",desc:"O que é um produto químico, o planejamento, os riscos de acidentes, os danos e doenças, as medidas de controle, o EPC e o EPI (slides 11 a 33 e 74 a 80).",
+telas:[
+CAPA("Módulo 2 · Riscos, danos e proteção","em pé ao lado de uma área de diluição de produtos químicos da fábrica, com chuveiro de emergência desfocado ao fundo, luz branca, mãos na altura da cintura."),
+V("Produtos químicos e riscos de acidentes",0,"seg","O instrutor fala para a câmera. Cenas de apoio mostram tanques e um almoxarifado organizado.",[
+ B(["Um produto químico é formado por um ou mais compostos,","e em geral tem um componente ativo, que faz a sua função.","Usar com segurança começa pelo planejamento."],"O instrutor para a câmera.","Produto químico: componente ativo."),
+ B(["Levante os riscos e defina os E P I, o armazenamento, a identificação e o jeito de manusear.","E defina também o descarte e o plano de emergência."],"Cena de apoio animada: oito etapas do planejamento que se acendem em sequência, de cima para baixo.","Planejar: riscos · EPI · armazenamento · manuseio · descarte · emergência."),
+ B(["Explosões vêm da grande liberação de gases, como G L P e hidrogênio,","ou da perda de controle de uma reação.","Incêndios vêm de inflamáveis, como solventes, etanol e metanol, e da mistura de produtos incompatíveis."],"Cena de apoio: tanques de gás cercados e sinalizados no pátio da fábrica, com extintores ao lado. Sem pessoas.","Explosão · Incêndio."),
+ B(["O derrame acidental acontece por ruptura de embalagem, tubulação ou tanque, ou por vazamento no transporte."],"O instrutor para a câmera.","Derrame acidental."),
+ B(["E há o descarte inapropriado, de embalagens e resíduos em locais não autorizados,","e a armazenagem irregular, como ácido junto com alcalino ou produto vencido junto com o válido."],"Cena de apoio: prateleiras do almoxarifado com produtos químicos separados por tipo, com etiquetas coloridas sem texto legível. Sem pessoas.","Descarte inapropriado · Armazenagem irregular.")
+]),
+V("Danos à saúde e doenças",0,"seg","O instrutor fala para a câmera. Nenhuma imagem de lesão: o quadro de danos vem do PDF.",[
+ B(["Os produtos químicos podem causar lesões, queimaduras, irritações, inflamações, alergias, intoxicações e até a morte."],"O instrutor para a câmera, sério.","Lesões · Queimaduras · Intoxicações."),
+ B(["Há doenças específicas: o chumbo causa saturnismo, o amianto, asbestose, a sílica, silicose, e o benzeno, leucopenia.","E há evidências de mais câncer em profissões expostas a químicos."],"Cena de apoio animada: quadro com os danos e as doenças específicas causadas por produtos químicos.","Chumbo · Amianto · Sílica · Benzeno."),
+ B(["A dermatite de contato irritativa vem do contato com produtos de limpeza industrial ou solventes:","a pele fica vermelha, com bolhas e sensação de queimação."],"Cena de apoio: close de mãos com luvas nitrílicas segurando um borrifador de limpeza industrial sobre uma bancada, sem contato com a pele.","Dermatite de contato irritativa."),
+ B(["A sensibilidade química múltipla está ligada à exposição a pesticidas, solventes de limpeza, água sanitária e tintas."],"O instrutor para a câmera.","Sensibilidade química múltipla."),
+ B(["Respingos podem atingir os olhos, e o uso contínuo de gasolina e solventes sem proteção lesiona a pele.","Por isso, a proteção nunca é opcional."],"Plano fechado do instrutor.","Olhos e pele: proteção sempre.")
+],["Slides 74 e 77 a 80: fotos fortes (ambulância, mãos e olhos lesionados, queimaduras). Não usar nos vídeos; só a ideia.","Slide 76: o PDF chama a sensibilidade química múltipla de “doença relativamente comum”. O diagnóstico não é consensual na medicina; a fala só cita a exposição. Confirmar com o médico do trabalho."]),
+V("Medidas de controle e redução dos riscos",0,"seg","O instrutor fala para a câmera. O esquema de prioridades do PDF abre o vídeo.",[
+ B(["No controle de riscos, a prioridade é eliminar o risco.","Se não der, neutralizar ou isolar com o E P C.","E, se o risco continuar, proteger o trabalhador com o E P I."],"Cena de apoio animada: esquema com três caixas: eliminar o risco, aplicar EPC e aplicar EPI.","Eliminar → EPC → EPI."),
+ B(["O E P C elimina, neutraliza ou sinaliza o risco. O E P I evita ou diminui a lesão."],"O instrutor para a câmera.","EPC: age no risco · EPI: age na lesão."),
+ B(["Para reduzir os riscos, organize a área: rotule os produtos, tenha a F D S e faça o inventário,","controlando a incompatibilidade entre os materiais."],"Cena de apoio: almoxarife de luvas com uma prancheta na altura da cintura, diante de prateleiras organizadas de produtos químicos.","Rotular · FDS · Inventário · Incompatibilidade."),
+ B(["E eduque: campanhas da CIPA, D D S, sinalização dos riscos na área e treinamento sobre o manuseio."],"Plano fechado do instrutor.","CIPA · DDS · Sinalização · Treinamento.")
+]),
+V("EPC e EPI para produtos químicos",0,"seg","O instrutor fala para a câmera. Cenas de apoio mostram o chuveiro de emergência e o EPI completo.",[
+ B(["O E P C é a primeira medida a avaliar na implantação dos controles de engenharia.","Por exemplo: capela de exaustão, coifa, lava-olhos e chuveiro de emergência, combate a incêndio e o lavador de gases."],"Cena de apoio animada: cinco exemplos de EPC: capela de exaustão, coifa, chuveiro com lava-olhos, extintores e lavador de gases.","Capela · Coifa · Lava-olhos · Chuveiro · Lavador de gases."),
+ B(["Atenção: o E P C passa por inspeção periódica e calibração."],"Cena de apoio: chuveiro de emergência e lava-olhos verdes na parede, sinalizados, ao lado de uma área de produtos químicos. Sem pessoas.","EPC: inspeção e calibração."),
+ B(["O E P I é usado junto com o E P C, quando ele não basta.","O respirador protege contra poeiras, névoas, fumos, gases e vapores. Os óculos, contra partículas e respingos."],"Cena de apoio: colaborador com respirador semifacial, óculos de ampla visão, luvas nitrílicas e avental de PVC, de pé ao lado de uma bancada de diluição.","Respirador · Óculos."),
+ B(["A luva nitrílica resiste a furos, rasgos e a vários agentes químicos.","O macacão descartável protege de respingos leves, e a bota de P V C é impermeável e resistente a químicos."],"O instrutor para a câmera.","Luva nitrílica · Macacão · Bota de PVC.")
+],["Slide 31: o segundo item tem o título “Luvas em Nitrílica”, mas o texto e a foto são de um macacão descartável de polietileno. A fala trata como macacão. Confirmar."])
+]},
+/* ================= MÓDULO 3 ================= */
+{nome:"Armazenamento, manuseio, descarte e emergência",desc:"Contenção, compatibilidade, cuidados por tipo de produto, atividades com produtos químicos, descarte, plano de emergência e o encerramento (slides 34 a 48 e 63 a 81).",
+telas:[
+CAPA("Módulo 3 · Armazenamento, manuseio, descarte e emergência","em pé num depósito de produtos químicos organizado, com tambores sobre paletes de contenção desfocados ao fundo, luz branca, mãos na altura da cintura."),
+V("Armazenamento: contenção e compatibilidade",0,"seg","O instrutor fala para a câmera. Cenas de apoio mostram contenção, depósito e abrigo de resíduos.",[
+ B(["Os produtos químicos ficam em locais com diques ou grelhas de contenção, ou sobre paletes com bacia,","com capacidade para cento e dez por cento do volume do maior recipiente."],"Cena de apoio: dois tambores azuis sobre um palete de contenção amarelo, num depósito de produtos químicos. Sem pessoas.","Contenção: 110% do maior recipiente."),
+ B(["O dique é rígido, sem trincas e impermeável. E os tanques têm placa de identificação em local visível."],"Cena de apoio: tanque vertical de armazenamento cercado por dique de concreto no pátio da fábrica, com placa de identificação sem texto legível. Sem pessoas.","Dique rígido e impermeável · placa no tanque."),
+ B(["Armazene pela compatibilidade: ácidos e bases em armários diferentes, sólidos longe dos líquidos voláteis,","e produtos que reagem com água longe das tubulações de água. Os inflamáveis seguem a NR vinte."],"Cena de apoio animada: armário de produtos químicos com divisões separando ácidos, bases e líquidos voláteis por cor.","Compatibilidade · NR 20 para inflamáveis."),
+ B(["Mantenha as passagens livres, com boa iluminação e ventilação. Limpe vazamentos na hora, com o kit ambiental,","descarte produtos vencidos ou com embalagem danificada, e nunca fume perto da área."],"Cena de apoio: depósito de produtos químicos organizado, corredor livre e kit de emergência ambiental amarelo na parede. Sem pessoas.","Passagens livres · Kit ambiental · Proibido fumar."),
+ B(["E os resíduos vão para o abrigo de resíduos: local exclusivo, identificado e de fácil acesso para a coleta."],"Cena de apoio animada: abrigo de resíduos com contêineres separados por tipo.","Abrigo de resíduos.")
+],["Slide 37: o PDF cita a “Tabela de Incompatibilidade Química” da ABNT NBR 17160/2024. Conferir o número da norma.","Slide 35: o requisito de contenção vem de um documento interno em inglês (Coca-Cola KORE). Usamos só o conteúdo (110%), sem a imagem."]),
+V("Inflamáveis, tóxicos, corrosivos e oxidantes",0,"seg","O instrutor fala para a câmera. Cenas de apoio mostram o aterramento e o armário de oxidantes.",[
+ B(["Os inflamáveis ficam longe de materiais que queimam, como madeira, e nunca perto de calor ou faíscas.","Na carga e descarga, os veículos são aterrados."],"Cena de apoio: caminhão-tanque parado na área de descarga da fábrica, com cabo de aterramento conectado. Sem pessoas.","Inflamáveis: sem calor nem faíscas · aterramento."),
+ B(["Os tóxicos ficam em local seco e ventilado, separados de ácidos, cáusticos e oxidantes.","Os corrosivos, em vasilhames apropriados e fechados, ou na embalagem original."],"O instrutor para a câmera.","Tóxicos · Corrosivos."),
+ B(["Os oxidantes ficam em local seco e ventilado, a no máximo trinta e oito graus,","longe de combustíveis, óleos, graxas, tintas e papel. E só pessoal autorizado manuseia."],"Cena de apoio: armário de aço fechado para produtos oxidantes, num depósito ventilado. Sem pessoas.","Oxidantes: até 38 °C · separados."),
+ B(["Produtos controlados pela Polícia Federal, Civil ou pelo Exército seguem as regras desses órgãos.","E o inflamável de uso esporádico fica em tambor de metal fechado."],"O instrutor para a câmera.","Produtos controlados · uso esporádico."),
+ B(["Gasolina e thinner só se fracionam a partir de tambores de até duzentos litros,","com latas de segurança ou canalização fechada. Nunca pressurize o tambor nem puxe pela mangueira com a boca."],"Plano fechado do instrutor, sério.","Fracionar com segurança · nunca sugar com a boca.")
+]),
+V("Manuseio e atividades com produtos químicos",0,"seg","O instrutor fala para a câmera. Cenas de apoio mostram a rotina e a diluição com EPI completo.",[
+ B(["Antes de usar um produto químico, a pessoa é treinada nos riscos e no E P I,","com base na F D S.","Se transferir o produto, use recipiente compatível, com a etiqueta de produto químico fracionado."],"O instrutor para a câmera.","Treinamento · Etiqueta de produto fracionado."),
+ B(["Na rotina, siga os procedimentos e confira os equipamentos e se o volume cabe na capacidade deles.","Cheque as matérias-primas e registre toda intercorrência."],"Cena de apoio: operador de óculos e luvas conferindo o painel de um tanque de mistura na linha de produção, painel sem texto legível.","Atividades rotineiras."),
+ B(["As atividades não rotineiras são registradas antes e depois, com supervisão de quem conhece a tarefa.","Avalie a área, informe os riscos e registre quem fará o trabalho e se sabe agir numa emergência."],"O instrutor para a câmera.","Atividades não rotineiras."),
+ B(["No fracionamento e na diluição, leia a F D S e o rótulo e confira as incompatibilidades e os equipamentos.","Verifique o E P C, como capela e chuveiro de emergência, e use todos os E P I indicados."],"Cena de apoio: colaborador com respirador, óculos de ampla visão, luvas nitrílicas e avental transferindo líquido de uma bombona para um recipiente menor sob uma capela de exaustão.","Fracionamento e diluição."),
+ B(["Com inflamáveis, elimine faíscas, chamas e calor, e aterre as embalagens."],"Plano fechado do instrutor.","Inflamáveis: sem ignição · aterrar.")
+],["Slides 64 e 68: a etiqueta de produto químico fracionado é o “Anexo 3” de um procedimento interno que não veio no material. A fala não cita o anexo. Enviar o modelo para a tela."]),
+V("Descarte e emergência",0,"seg","O instrutor fala para a câmera. Cenas de apoio mostram o IBC de resíduos e uma evacuação organizada.",[
+ B(["O descarte segue a F D S e o procedimento de gerenciamento de resíduos da empresa.","Embalagem de produto químico não é reutilizada, exceto o I B C identificado para resíduos."],"Cena de apoio: contêiner IBC branco com gaiola metálica, identificado com etiqueta de resíduo sem texto legível, no abrigo de resíduos. Sem pessoas.","Descarte pela FDS · IBC só para resíduos."),
+ B(["E nunca use embalagem de alimento ou bebida para fracionar produto químico.","Ao encerrar o uso de um produto, o responsável comunica o SESMT."],"O instrutor para a câmera.","Sem embalagem de alimento · avise o SESMT."),
+ B(["Incêndios, explosões, vazamentos e derramamentos seguem o Plano de Ação de Emergência, o P A E.","Em risco grave e iminente, o empregador interrompe a atividade e corrige a situação."],"Cena de apoio: brigadistas de uniforme e capacete conduzindo colaboradores com calma até a saída de emergência sinalizada da fábrica.","PAE · Risco grave e iminente."),
+ B(["Pela NR vinte, vazamento, incêndio ou explosão com inflamáveis é comunicado ao Ministério do Trabalho e ao sindicato","quando há morte, internação por explosão ou queimadura de segundo ou terceiro grau, ou acionamento do plano de emergência."],"Plano fechado do instrutor, sério.","NR 20: comunicar MTE e sindicato.")
+],["Slides 70 e 72 citam procedimentos internos (Gerenciamento de Resíduos, POCOR-SGA-003, e PAE, PO-CORSGQ-006) que não vieram no material. A fala cita só os nomes, sem o código."]),
+V("Encerramento",0,"seg","O instrutor fala para a câmera e fecha o curso retomando a frase da abertura.",[
+ B(["Parabéns! Você concluiu o treinamento da NR vinte e seis.","Viu como identificar, armazenar, manusear e descartar os produtos químicos com segurança."],"O instrutor para a câmera, na área de produção, luz dourada de fim de tarde.","Parabéns, você concluiu o treinamento!"),
+ B(["Leia o rótulo e a F D S antes de usar.","E lembre: nenhum trabalho é tão urgente que não possa ser feito com segurança."],"Plano fechado do instrutor, sorrindo.","NR 26 – Sinalização de Segurança.")
+])
+]}
+];
+
+/* ===== atividades de fim de módulo: uma modalidade por módulo ===== */
+function R(ti,qs){return {k:"relogio",ti:ti,qs:qs}}
+function S(ti,lbl,casos){return {k:"semaforo",ti:ti,lbl:lbl,casos:casos}}
+function LIG(ti,rodadas){return {k:"ligar",ti:ti,rodadas:rodadas}}
+var ACT=[
+/* Módulo 1 · Contra o Relógio (inclui os quizzes dos slides 10, 58 e 62) */
+[R("Contra o Relógio · sinalização e identificação",[
+ {q:"Pelo GHS, o rótulo de produto perigoso traz identificação, pictograma, palavra de advertência, frases de perigo e de precaução e:",op:["Informações complementares","Informações suplementares","Preço e validade","Assinatura do SESMT"],ok:1},
+ {q:"O que deve conter o rótulo dos produtos químicos?",op:["Nome comercial, implicação, lote, peso bruto, peso líquido, telefone de emergência, dados da empresa","Nome comercial, aplicação, lote, peso bruto, peso líquido, telefone de emergência, dados da empresa","Nome comercial, aplicação, lote, peso básico, peso líquido, telefone de emergência, dados da empresa","Nome comercial, aplicação, lote, peso bruto, peso líquido, telefone de urgência, dados da empresa"],ok:1},
+ {q:"O diamante de Hommel informa os riscos em graus que variam de:",op:["1 a 5","0 a 5","1 a 4","0 a 4"],ok:3},
+ {q:"No diamante de Hommel, a cor azul indica:",op:["Risco à saúde","Risco de incêndio","Reatividade","Riscos específicos"],ok:0},
+ {q:"Nas tubulações, a cor verde identifica:",op:["Água","Ar comprimido","Rede de incêndio","Ácidos"],ok:0},
+ {q:"Por que o uso de cores deve ser o mais reduzido possível?",op:["Para não causar distração, confusão e fadiga","Porque a cor substitui as outras medidas","Para economizar na pintura","Porque a norma proíbe cores fortes"],ok:0},
+ {q:"O pictograma da caveira indica:",op:["Toxicidade aguda","Corrosivo","Oxidante","Perigo para o meio ambiente"],ok:0},
+ {q:"No caso de produto importado, quem elabora a FDS?",op:["O SESMT da empresa","O fornecedor no mercado nacional","O almoxarifado","A CIPA"],ok:1}
+])],
+/* Módulo 2 · Ligue as Colunas (inclui o quiz do slide 23) */
+[LIG("Ligue as Colunas · riscos, danos e proteção",[
+ {t:"Rodada 1 · Agente e doença",pares:[["Chumbo","Saturnismo"],["Amianto","Asbestose"],["Sílica","Silicose"],["Benzeno","Leucopenia"]]},
+ {t:"Rodada 2 · Risco de acidente e causa",pares:[["Explosão","Grande liberação de gases ou reação fora de controle"],["Incêndio","Material inflamável ou produtos incompatíveis"],["Derrame acidental","Ruptura de embalagem, tubulação ou tanque"],["Descarte inapropriado","Embalagens e resíduos em locais não autorizados"],["Armazenagem irregular","Ácido guardado junto com alcalino"]]},
+ {t:"Rodada 3 · Equipamento e proteção",pares:[["Respirador","Vias respiratórias: poeiras, névoas, fumos, gases e vapores"],["Óculos de segurança","Projeção de partículas, poeiras e respingos"],["Luva nitrílica","Furos, rasgos e diversos agentes químicos"],["Bota de PVC","Impermeável e resistente a produtos químicos"],["EPC (proteção coletiva)","Elimina, neutraliza ou sinaliza o risco"]]}
+])],
+/* Módulo 3 · Pode ou Não Pode (inclui os quizzes dos slides 15 e 48) */
+[S("Pode ou Não Pode · armazenamento, manuseio e descarte",["PODE","NÃO PODE"],[
+ ["Guardar tambores sobre palete com bacia de contenção para 110% do volume.",true,"A contenção deve ter 110% do volume do maior recipiente."],
+ ["Guardar ácidos e bases no mesmo armário.",false,"Ácidos e bases ficam em armários diferentes."],
+ ["Usar uma garrafa de refrigerante vazia para fracionar um solvente.",false,"Embalagens de alimentos ou bebidas não podem ser usadas no fracionamento."],
+ ["Transferir gasolina sugando a mangueira com a boca.",false,"É proibido transferir combustível por sucção na mangueira com a boca."],
+ ["Aterrar o caminhão antes de carregar ou descarregar inflamáveis.",true,"O aterramento dos veículos é obrigatório nessas operações."],
+ ["Despejar o resto de um produto químico no ralo ou no rio.",false,"O descarte seguro depende da classificação do produto e segue a FDS e o procedimento de resíduos."],
+ ["Reutilizar um IBC identificado para armazenar resíduos.",true,"É a única exceção à regra de não reutilizar embalagens de produtos químicos."],
+ ["Guardar oxidantes ao lado de óleos e graxas.",false,"Oxidantes ficam separados de combustíveis, óleos, graxas, tintas e produtos celulósicos."],
+ ["Fazer uma atividade não rotineira sem registro e sem supervisão.",false,"Ela é registrada antes e depois e supervisionada por quem conhece a tarefa."],
+ ["Ler a FDS e o rótulo antes de diluir um produto.",true,"É o primeiro passo do fracionamento e da diluição."],
+ ["Fumar perto da área de armazenamento de produtos químicos.",false,"É proibido fumar ou acender fogo perto do armazenamento e do manuseio."],
+ ["Comunicar o SESMT ao encerrar o uso de um produto químico.",true,"Ao encerrar o uso, o responsável comunica o SESMT."]
+])]
+];
+
+/* ===== telas de conteúdo (texto essencial do PDF + imagem), inseridas depois do vídeo indicado em ap ===== */
+function T(ap,ti,tx,tipo,im,lac){return {k:"conteudo",ap:ap,ti:ti,tx:tx,tipo:tipo,im:im,lac:lac||[]}}
+var TEL=[
+T(1,"NR 26: publicação, objetivo e cores",["Publicada pela Portaria MTb 3.214/1978; alterada em 2011 (Portaria SIT 229), 2015 (Portaria MTE 704) e 2022 (Portaria MTP 2.770)","26.1.1 Objetivo: medidas de sinalização e identificação de segurança nos locais de trabalho","26.2.1 Aplica-se aos estabelecimentos ou locais de trabalho","26.3.1 Cores para indicar e advertir sobre perigos e riscos","26.3.2 Cores de equipamentos de segurança, áreas, tubulações de líquidos e gases e advertência seguem as normas técnicas oficiais","26.3.3 A cor não dispensa outras formas de prevenção","26.3.4 Uso o mais reduzido possível, para não causar distração, confusão e fadiga"],"pdf","Slides 2 a 4: publicação e itens 26.1 a 26.3."),
+T(1,"Cores das tubulações",["Vermelho: rede de incêndio","Azul: ar comprimido","Verde: água (água destilada pode ser verde-claro)","Amarelo: gases não liquefeitos","Cinza-claro: vácuo · Cinza-escuro: eletricidade","Preto: inflamáveis e combustíveis de alta viscosidade","Laranja: ácidos · Lilás: alcalinos","Alumínio: gases liquefeitos, inflamáveis e combustíveis de baixa viscosidade","Marrom: esgoto e outros, a critério da empresa · Branco: linha de dados e comunicação"],"pdf","Slide 55: tabela de cores das tubulações."),
+T(2,"Rótulo e identificação do produto",["26.4.2.1 Rotulagem preventiva: informações escritas, impressas ou gráficas afixadas, impressas ou anexadas à embalagem","Elementos GHS: identificação e composição · pictograma(s) · palavra de advertência · frase(s) de perigo · frase(s) de precaução · informações suplementares","Identificação: nome comercial, aplicação, lote, peso bruto, peso líquido, telefone de emergência e dados da empresa","As etiquetas informam o grau de perigo para as pessoas e o ambiente e as ações para o uso seguro","O almoxarifado garante a rotulação com o diamante de Hommel no recebimento ou no armazenamento, antes do envio às áreas","Placa de área: identifica os produtos e os riscos do local de armazenamento"],"pdf","Slides 52 e 53: modelo de rótulo e de placa de área."),
+T(3,"Pictogramas e diamante de Hommel",["Ponto de exclamação: perigos à saúde","Caveira: toxicidade aguda","Silhueta com estrela: sério problema de saúde","Corrosão: corrosivo · Chama: inflamável · Chama sobre círculo: oxidante","Meio ambiente: perigoso para o ambiente","Diamante de Hommel: graus de 0 (menor risco) a 4 (maior risco)","Azul: risco à saúde · Vermelho: risco de incêndio · Amarelo: reatividade · Branco: riscos específicos (oxidante, ácido, álcali, corrosivo, não use água, radioativo)"],"pdf","Slides 56, 59 e 60: pictogramas e diamante de Hommel com as escalas de cada cor."),
+T(4,"FDS e documentos de comunicação",["26.4.3.1 Fabricante ou, na importação, fornecedor nacional elabora e disponibiliza a FDS de todo produto perigoso","Formato e conteúdo pelo GHS; aspectos conforme norma técnica oficial (ABNT NBR 14725/2023)","Misturas: nome e concentração das substâncias perigosas acima dos valores de corte do GHS e das que têm limite de exposição ocupacional","26.4.3.3 Vale também para produto não classificado como perigoso cujo uso gere riscos","Objetivo da FDS: gerenciar o uso seguro, incluindo transporte e descarte das embalagens","Na empresa: FDS disponível perto dos produtos perigosos e revisada no máximo a cada 5 anos","Leia: FDS, literatura técnica, ficha de emergência, rótulos e procedimentos de fabricação"],"pdf","Slides 7 a 9, 47 e 54: documentos de comunicação de segurança."),
+T(5,"Planejamento e riscos de acidentes",["Planejamento: definição estratégica · levantamento de riscos · EPI · armazenamento · identificação · manuseio · descarte · plano de emergência","Explosões: grande liberação de gases (GLP, hidrogênio, oxigênio); reação fora de controle (polimerização)","Incêndios: inflamáveis (solventes, etanol, metanol); reações fora de controle; produtos incompatíveis (oxidantes com orgânicos, como nitratos e papel)","Derrame acidental: ruptura de embalagem, tubulação ou tanque; vazamento no transporte","Descarte inapropriado: embalagens, material de limpeza contaminado e resíduos em locais não autorizados","Armazenagem irregular: ácido com alcalino; local inadequado; vencido junto com válido; tanque incompatível com o produto"],"pdf","Slides 12 e 20 a 22: planejamento e fotos de descarte e armazenagem irregulares."),
+T(6,"Danos e doenças",["Podem causar: lesões, queimaduras químicas, irritações, inflamações, alergias, intoxicações e morte","Doenças específicas: saturnismo (chumbo), asbestose (amianto), silicose (sílica), leucopenia (benzeno)","Doenças não específicas (evidência epidemiológica): mais câncer em profissões expostas a químicos; mais doenças gastrointestinais na indústria gráfica","Dermatite de contato irritativa: produtos de limpeza industrial ou solventes; vermelhidão, bolhas, urticária e queimação","Sensibilidade química múltipla: exposição a pesticidas, solventes de limpeza, água sanitária e tintas","Uso contínuo e sem proteção de gasolina e solventes: lesões na pele · Respingos: lesões nos olhos · Queimaduras químicas"],"pdf","Slide 19: quadro de danos e doenças (não usar as fotos dos slides 77 a 80)."),
+T(8,"EPC e EPI: exemplos",["Prioridade: eliminar o risco → neutralizar ou isolar com EPC → proteger com EPI","EPC: capela de exaustão, coifa, lava-olhos e chuveiro de emergência, equipamentos de combate a incêndio, sistema de scrubber","Os EPC passam por inspeção periódica e calibração","EPI: usado junto com o EPC, quando ele não elimina o risco","Respirador ou máscara: poeiras, névoas tóxicas, fumos metálicos, gases e vapores","Óculos: partículas, poeiras e respingos; lentes transparentes e resistentes a impacto","Luva nitrílica: furos, rasgos e agentes químicos · Macacão descartável: partículas e respingos leves · Bota de PVC: impermeável e resistente a químicos"],"pdf","Slides 17, 27, 29 e 31: esquema de prioridades, exemplos de EPC e de EPI."),
+T(9,"Boas práticas de armazenamento",["Diques, grelhas ou paletes com bacia: 110% do volume do maior recipiente","Dique rígido, sem trincas e impermeável; tanques com placa de identificação em local visível","Inflamáveis e combustíveis: NR 20 e procedimento de Líquidos Inflamáveis","Compatibilidade: Tabela de Incompatibilidade Química (ABNT NBR 17160/2024)","Ácidos e bases em armários diferentes; sólidos longe de voláteis (armários com ventilação positiva e à prova de explosão); reagentes com água longe das tubulações","Passagens livres; iluminação e ventilação; limpeza imediata com kit ambiental; descarte de vencidos e embalagens danificadas; proibido fumar","Observe: identificação do local e das embalagens, instalações elétricas, validade, compatibilidade, estoque, segregação de vencidos e resíduos","Cuidados: corrosividade, volatilidade, incompatibilidade, vazamentos, saídas obstruídas, toxicidade, reatividade","Abrigo de resíduos: local exclusivo e identificado, sacos dentro dos contêineres, acesso fácil para a coleta"],"pdf","Slides 36, 43 a 46: tanques com bacia, armário por compatibilidade e abrigo de resíduos."),
+T(10,"Cuidados por tipo de produto",["Inflamáveis: longe de materiais que queimam (madeira), de calor e de centelhas; aterrar veículos na carga e descarga","Tóxicos: local seco e ventilado, separado de ácidos, cáusticos e oxidantes","Corrosivos: vasilhames apropriados e fechados ou embalagem original","Oxidantes: local seco e ventilado, até 38 °C, separado de combustíveis, óleos, graxas, tintas e celulósicos; manuseio só por pessoal autorizado","Controlados (Polícia Federal, Civil e Exército): seguir as regras de uso e controle de consumo desses órgãos","Inflamável de uso esporádico: tambor de metal fechado","Gasolina e thinner: fracionar só de tambores originais de até 200 litros, com latas de segurança, canalização fechada ou válvula de fechamento automático (por gravidade)","Proibido: pressurizar o tambor ou sugar a mangueira com a boca"],"pdf","Slides 39 a 42."),
+T(11,"Atividades com produtos químicos",["Rotineiras: seguir os procedimentos; verificar os equipamentos e seus recursos de segurança; volume compatível com a capacidade; checar matérias-primas; registrar intercorrências","Não rotineiras: registrar antes e depois; supervisão de quem conhece a atividade; avaliar a área (oxidantes, corrosivos, inflamáveis, combustíveis); informar os riscos; registrar quem fará e se está habilitado e sabe agir numa emergência","Fracionamento e diluição: ler FDS e rótulo; verificar incompatibilidades e equipamentos compatíveis; verificar o EPC (capela, chuveiro); usar todos os EPI indicados","Inflamáveis: sem faíscas, chamas ou calor na área; aterrar as embalagens","Transferência: recipiente compatível com a etiqueta de produto químico fracionado"],"pdf","Slide 63: manuseio com EPI completo."),
+T(12,"Descarte e emergência",["Descarte pela FDS e pelo procedimento de Gerenciamento de Resíduos","Não reutilizar embalagens de produtos químicos, exceto IBC identificado para resíduos","Não usar embalagens de alimentos ou bebidas no fracionamento","Encerrou o uso de um produto: o responsável comunica o SESMT","PAE: prevenir e controlar incêndios, explosões, vazamentos e derramamentos","Risco grave e iminente com inflamáveis: o empregador interrompe e corrige a situação","NR 20: comunicar ao órgão regional do MTE e ao sindicato vazamento, incêndio ou explosão com inflamáveis que cause morte, internação por explosão ou queimadura de 2º ou 3º grau, ou acionamento do plano de emergência com intervenção"],"pdf","Slides 69 a 73: descarte e evacuação de área.")
+];
+var PEND=[
+"<b>Cliente e cenário:</b> o PDF é da FEMSA (slide 47, “Boas práticas da FEMSA”, e slide 35, documento interno da Coca-Cola). As cenas usam a mesma fábrica genérica do roteiro da CIPA, com uniforme cinza sem logo. Confirmar o uniforme e se a marca pode aparecer.",
+"<b>Documentos internos citados, mas não enviados:</b> etiqueta de produto químico fracionado (Anexo 3), procedimento de Líquidos Inflamáveis, Gerenciamento de Resíduos (POCOR-SGA-003) e PAE (PO-CORSGQ-006). As falas citam só os nomes.",
+"<b>Pontos para conferir:</b> número da ABNT NBR 17160/2024 (slide 37), título repetido no slide 31 (macacão chamado de luva), sensibilidade química múltipla (slide 76) e pictogramas que faltam no slide 56. Cada um está marcado no vídeo.",
+"<b>Imagens fortes:</b> slides 74 e 77 a 80 (ambulância, lesões e queimaduras) não entram nos vídeos.",
+"<b>Fora dos vídeos:</b> vídeos externos dos slides 57 e 61. Quizzes: 10, 58 e 62 entraram no Contra o Relógio; 23 no Ligue as Colunas; 15 e 48 viraram casos do Pode ou Não Pode. Os quizzes 33, 68 e 81 ficaram fora porque cada módulo tem uma única modalidade; se quiser, viram uma prova final.",
+"<b>Imagens do PDF:</b> todos os slides foram lidos. As imagens ficam na pasta imagens-do-pdf (slide-01 a slide-81)."];
+
+/*RENDER*/
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function fmtDur(s){var m=Math.floor(s/60),r=s%60;return "≈ "+(m?m+" min"+(r?" "+r+" s":""):r+" s")}
+function wc(s){return s.trim().split(/\s+/).length}
+/* ===== prompts de imagem e vídeo (cada um completo, sem depender dos outros) ===== */
+var INSTR_D="um instrutor brasileiro nipo-brasileiro de uns 45 anos, um pouco gordinho, cabelo preto curto com fios grisalhos nas têmporas, barba curta aparada, polo azul-marinho e colete laranja refletivo com a logo TecnoCursos";
+var CEN="CENÁRIO DE REFERÊNCIA (use só o que a cena pede): fábrica moderna com linhas de produção e tubulações coloridas, almoxarifado com prateleiras de produtos químicos rotulados, depósito de produtos químicos com paletes de contenção, área de diluição com capela de exaustão e chuveiro de emergência, pátio com tanques cercados por diques; piso de concreto claro com faixas amarelas de circulação, iluminação industrial branca.";
+var PESS="PESSOAS: colaboradores diversos em idade, cor de pele e biotipo, cabelo preso, sem joias, com uniforme operacional (camisa cinza de manga curta com faixas refletivas, sem logo), calça azul-marinho e calçado de segurança. Na produção, óculos de segurança e protetor auricular; no armazém, em altura ou na manutenção, capacete com cinta jugular; quem manuseia produto químico usa luva nitrílica e óculos de segurança e, na diluição ou no fracionamento, respirador e avental de PVC. Postura correta. Braços ao lado do corpo ou mãos na altura da cintura: nenhuma mão, braço, prancheta ou objeto na frente do peito. Ninguém cortado ou invadindo a borda do quadro.";
+var REST="RESTRIÇÕES: sem textos, letras, números ou logotipos legíveis na imagem; sem cena de acidente; sem sangue; sem ferramentas fora de uso espalhadas.";
+function tipoCena(c){if(/^Gravação de tela/.test(c))return"tela";if(/^(O instrutor|Plano fechado do instrutor)/.test(c))return"inst";if(/animad|anima[cç]|^Cart/i.test(c))return"anim";return"real"}
+var PERF=["uma mulher negra de uns 30 anos, cabelo cacheado preso, corpo médio","um homem pardo de uns 45 anos, barba aparada, atlético","uma mulher branca de uns 55 anos, cabelo grisalho curto, corpo médio","um homem negro de uns 35 anos, cabeça raspada, corpo grande","uma mulher nipo-brasileira de uns 28 anos, cabelo preto preso em rabo de cavalo baixo, magra","um homem branco de uns 60 anos, grisalho, robusto","uma mulher indígena de uns 40 anos, cabelo preto liso preso em trança baixa, baixa estatura","um homem asiático de uns 25 anos, magro, cabelo curto e preto"];
+var LENTE=["lente 35 mm, plano aberto","lente 50 mm, plano médio","lente 85 mm, plano fechado com pouca profundidade de campo"];
+var MOV=["aproximação lenta (dolly in) de frente","panorâmica lateral lenta","câmera quase estática com leve movimento de câmera na mão"];
+var SC=0;
+function prompts(b){
+  var base=promptsOld(b),d=b.c.replace(/^Cena de apoio( animada)?: /,""),n=SC++,tp=tipoCena(b.c),img=base.img,anim,busca;
+  var pessoa=/operador|colaborador|técnic|líder|pessoa|membro|supervisor|soldador|trabalhador|colega|equipe|socorrista|facilitadora/i.test(d);
+  if(tp==="real"){
+    var lente=/close|macro/i.test(d)?"lente macro 100 mm, close com pouca profundidade de campo":LENTE[n%3];
+    img+=" ENQUADRAMENTO: "+lente+"."+(pessoa?" Se a cena mostrar uma pessoa em destaque, ela é "+PERF[n%8]+".":"");
+    anim="Anime este quadro parado por 4 segundos com "+MOV[n%3]+". AÇÃO: "+d+" Movimentos naturais e lentos, luz estável, realismo cinematográfico, sem diálogo, sem música, sem texto na imagem. "+PESS;
+    busca="Busque em bancos de imagem (Pexels, Unsplash, Adobe Stock) por: "+d.replace(/\.$/,"").split(",")[0]+". Prefira fábrica, almoxarifado ou depósito de produtos químicos, sem logotipos nem rótulos legíveis."
+  }else if(tp==="inst"){
+    anim="Anime este quadro parado por 4 segundos: o instrutor fala para a câmera com expressão simpática e lábios se movendo naturalmente, sem som, cabeça e ombros com leve movimento, gestos leves com as mãos na altura da cintura, aproximação muito lenta. Realismo cinematográfico, sem texto na imagem. A área do peito fica livre.";
+    busca="Não se aplica: cena gravada com o instrutor."
+  }else if(tp==="anim"){
+    anim="Anime este quadro por 4 segundos. AÇÃO: "+d+" As peças entram em cena e se acendem na ordem em que aparecem, movimento suave e contínuo, câmera estática, renderização estilo Pixar, sem letras, sem texto, sem cortes.";
+    busca="Não se aplica: cena de animação."
+  }else{
+    anim="Anime este quadro por 4 segundos. AÇÃO: "+d+" O cursor se move até o elemento destacado e clica, sem cortes bruscos, sem texto legível.";
+    busca="Não se aplica: usar a captura de tela real do sistema."
+  }
+  return {tp:base.tp,rot:base.rot,img:img,anim:anim,busca:busca};
+}
+function promptsOld(b){
+  var tp=tipoCena(b.c),d=b.c.replace(/^Cena de apoio( animada)?: /,""),img,vid,rot;
+  if(tp==="inst"){rot="Instrutor";
+    img="Fotografia realista em formato 16:9 de "+INSTR_D+", em plano médio da cintura para cima, olhando para a câmera na área de produção de uma fábrica, luz branca suave, lente 50 mm, fundo levemente desfocado. CENA: "+d+" "+CEN+" "+PESS+" "+REST;
+  }else if(tp==="anim"){rot="Animação";
+    img="Ilustração 3D no estilo Pixar, formato 16:9, fundo liso carvão azulado (#1F2326), peças em âmbar (#F2A900) e azul-aço (#8FB8C4), as zonas de perigo em laranja-avermelhado, iluminação de estúdio suave, bordas limpas e bastante espaço livre ao redor. CENA: "+d+" Sem letras, números ou logotipos. Sem pessoas, a menos que a cena peça.";
+  }else if(tp==="tela"){rot="Captura de tela";
+    img="Captura de tela estilizada em formato 16:9 de um sistema corporativo genérico, modo claro, interface limpa com barra de busca e ícones simples, sem marcas nem logotipos, textos como linhas cinzas ilegíveis. CENA: "+d+" Substituir pela captura real quando disponível.";
+  }else{rot="Foto realista";
+    img="Fotografia realista em formato 16:9, estilo de fotografia comercial industrial, lente 35 mm, luz branca suave, cores fiéis, profundidade de campo moderada. CENA: "+d+" "+CEN+" "+PESS+" "+REST;
+  }
+  return {tp:tp==="anim"||tp==="tela"?"anim":"real",rot:rot,img:img};
+}
+function pbox(l,txt){return '<div class="gp"><div class="gp-top"><span class="gp-rot">'+l+'</span><button class="cp" type="button">Copiar</button></div><pre>'+esc(txt)+'</pre></div>'}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button.cp");if(!b)return;var pre=b.parentNode.nextElementSibling,txt=pre.textContent;
+ function ok(){b.textContent="Copiado";b.classList.add("ok");setTimeout(function(){b.textContent="Copiar";b.classList.remove("ok")},1500)}
+ function fb(){var r=document.createRange();r.selectNodeContents(pre);var s=getSelection();s.removeAllRanges();s.addRange(r)}
+ try{navigator.clipboard.writeText(txt).then(ok,fb)}catch(x){fb()}});
+var ACTK={relogio:["Contra o Relógio","Cada pergunta tem blocos coloridos e quinze segundos no cronômetro. Quem responde mais rápido ganha mais pontos."],semaforo:["Pode ou Não Pode","Um caso por vez. O aluno decide em poucos segundos entre os dois botões e vê o porquê."],ligar:["Ligue as Colunas","O aluno liga cada item da esquerda ao seu par na direita. Abaixo, os pares certos."],seq:["Monte a Sequência","Os passos aparecem embaralhados e o aluno arrasta para a ordem certa. A ordem abaixo é o gabarito."],classificar:["Classifique","Os itens aparecem embaralhados e o aluno arrasta cada um para o grupo certo. Abaixo, o gabarito por grupo."]};
+function actHtml(t,n){
+  var a=ACTK[t.k],h='<div class="top"><span class="num">Atividade '+n+'</span><span class="tag pergunta">'+a[0]+'</span></div><h3>'+esc(t.ti)+'</h3><p class="mdesc">'+esc(a[1])+'</p>';
+  if(t.k==="relogio"){
+    h+=t.qs.map(function(q,i){return '<div class="kq"><div class="kq-h">Pergunta '+(i+1)+' de '+t.qs.length+' · 15 s</div><p class="enun">'+esc(q.q)+'</p><div class="kgrid">'+q.op.map(function(o,x){return '<div class="kt t'+(x+1)+(x===q.ok?' ok':'')+'"><span>'+"▲◆●■"[x]+'</span>'+esc(o)+'</div>'}).join("")+'</div></div>'}).join("");
+  }else if(t.k==="semaforo"){
+    h+=t.casos.map(function(c,i){return '<div class="kq"><div class="kq-h">Caso '+(i+1)+' de '+t.casos.length+' · 10 s</div><p class="enun">'+esc(c[0])+'</p><div class="sbtn"><span class="sb a'+(c[1]?' ok':'')+'">'+esc(t.lbl[0])+'</span><span class="sb b'+(c[1]?'':' ok')+'">'+esc(t.lbl[1])+'</span></div><p class="ex"><b>Porque:</b> '+esc(c[2])+'</p></div>'}).join("");
+  }else if(t.k==="seq"){
+    h+=t.rodadas.map(function(r){return '<div class="kq"><div class="kq-h">'+esc(r.t)+' · '+r.passos.length+' passos</div><ol class="seqo">'+r.passos.map(function(p){return '<li>'+esc(p)+'</li>'}).join("")+'</ol></div>'}).join("");
+  }else if(t.k==="ligar"){
+    h+=t.rodadas.map(function(r){return '<div class="kq"><div class="kq-h">'+esc(r.t)+' · '+r.pares.length+' pares</div><div class="lig">'+r.pares.map(function(p){return '<div class="lg"><span>'+esc(p[0])+'</span><i>⇄</i><span>'+esc(p[1])+'</span></div>'}).join("")+'</div></div>'}).join("");
+  }else if(t.k==="classificar"){
+    h+=t.rodadas.map(function(r){var n=0;r.g.forEach(function(g){n+=g[1].length});return '<div class="kq"><div class="kq-h">'+esc(r.t)+' · '+n+' itens</div><div class="clf">'+r.g.map(function(g){return '<div class="cl"><b>'+esc(g[0])+'</b><div>'+g[1].map(function(x){return '<span class="chp">'+esc(x)+'</span>'}).join("")+'</div></div>'}).join("")+'</div></div>'}).join("");
+  }
+  (t.lac||[]).forEach(function(l){h+='<div class="lac"><b>A confirmar:</b> '+esc(l)+'</div>'});
+  return h;
+}
+function telaPrompt(t){
+  if(t.tipo==="icone")return "Ilustração vetorial plana e minimalista em formato 16:9, fundo liso escuro, ícones simples em cor de destaque e branco, bastante espaço livre ao redor, sem pessoas, sem letras, sem números e sem logotipos. ELEMENTOS: "+t.im;
+  return "Fotografia realista em formato 16:9, estilo de fotografia comercial industrial, lente 35 mm, luz branca suave, cores fiéis, profundidade de campo moderada. CENA: "+t.im+" "+CEN+" "+PESS+" "+REST+" Se a cena não mostrar pessoas, ignore as regras sobre pessoas.";
+}
+function telaHtml(t){
+  var tp={foto:"Foto real",icone:"Ícones",pdf:"Imagem do PDF"}[t.tipo];
+  var h='<div class="top"><span class="tag conteudo">Conteúdo</span><span class="fm">'+tp+'</span></div><h3>'+esc(t.ti)+'</h3><ul class="tx">'+t.tx.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul><div class="img"><b>Imagem · '+tp+'</b>'+esc(t.im)+'</div>'+(t.tipo==="pdf"?'<p class="ex">Usar a imagem do PDF (arquivos na pasta imagens-do-pdf). Não precisa de prompt.</p>':pbox("Prompt de imagem",telaPrompt(t)));
+  t.lac.forEach(function(l){h+='<div class="lac"><b>A confirmar:</b> '+esc(l)+'</div>'});
+  return h;
+}
+/* cenas que usam a imagem do próprio PDF (índice = número da cena - 1) */
+var SRC={
+"Abertura: a NR 26 e a sinalização por cor":[,,,"Slide 55: tabela de cores das tubulações."],
+"Classificação GHS e rotulagem":[,,"Slide 52: modelo de rótulo com pictogramas."],
+"Pictogramas e diamante de Hommel":[,"Slide 56: pictogramas de perigo.",,"Slide 60: diamante de Hommel com as quatro cores."],
+"Ficha com Dados de Segurança":[,,,"Slide 54: documentos de comunicação de segurança (FDS, rótulo, ficha)."],
+"Danos à saúde e doenças":[,"Slide 19: quadro de danos e doenças causados por produtos químicos."],
+"Medidas de controle e redução dos riscos":["Slide 17: prioridades no controle de risco (eliminar, EPC, EPI)."],
+"EPC e EPI para produtos químicos":["Slide 27: exemplos de EPC numerados de 1 a 5."],
+"Armazenamento: contenção e compatibilidade":[,"Slide 36: tanques vertical e horizontal com bacia de contenção.",,,"Slide 46: abrigo de resíduos e abrigo de resíduos químicos."]
+};
+
+
+var CAT={conteudo:"texto",video:"video",relogio:"interativo",semaforo:"interativo",seq:"interativo",ligar:"interativo",classificar:"interativo",capa:"capa"};
+var vn=0,qn=0,total=0,secT=0,lacs=[],g0=0,ntel=0;
+MODS.forEach(function(m){m.telas.forEach(function(t){if(t.k==="video")t.g=++g0})});
+TEL.forEach(function(x){MODS.forEach(function(m){var idx=-1;m.telas.forEach(function(t,j){if(t.k==="video"&&t.g===x.ap)idx=j});if(idx>=0){var ins=idx+1;while(m.telas[ins]&&m.telas[ins].k==="conteudo")ins++;m.telas.splice(ins,0,x)}})});
+var nav="",mh="";
+MODS.forEach(function(m,i){
+  /* padrão do roteiro: capa, vídeos e telas, atividade no fim do módulo; encerramento por último */
+  var rk=function(t){return t.k==="capa"?0:(t.k==="video"||t.k==="conteudo")?(t.t==="Encerramento"?3:1):2};
+  m.telas=m.telas.concat(ACT[i]||[]);
+  m.telas=m.telas.map(function(t,x){return {t:t,x:x}}).sort(function(a,b){return rk(a.t)-rk(b.t)||a.x-b.x}).map(function(o){return o.t});
+  var mn=i+1, items="", cV=0, cQ=0, cT=0;
+  nav+='<div class="mh">Módulo '+mn+' · '+esc(m.nome)+'</div>';
+  m.telas.forEach(function(t,j){
+    total++; var id="t"+mn+"-"+j, h="", label="";
+    if(t.k==="video"){
+      var pw=0;t.b.forEach(function(b){b.f.forEach(function(f){pw+=wc(f)})});t.sec=Math.max(15,Math.round((pw/2.5+t.b.length*2)/5)*5);
+      vn++;cV++;secT+=t.sec;t.vn=vn;label="Vídeo "+vn+" · "+t.t;
+      h+='<div class="top"><span class="num">Vídeo '+vn+'</span><span class="tag video">Vídeo</span></div><h3>'+esc(t.t)+'</h3>'+
+        '<div class="vmeta"><span><b>Duração:</b> '+fmtDur(t.sec)+'</span><span class="fm '+t.fmt+'">Formato padrão</span></div><p class="estilo">'+esc(t.estilo)+'</p><div class="blocos">';
+      var loc=t.b.map(function(b,k){return '<span class="mk">▶ '+(k+1)+'</span> '+esc(b.f.join(" "))}).join(" ");
+      var vis=t.b.map(function(b,k){return 'Cena '+(k+1)+': '+b.c.replace(/^Cena de apoio( animada)?: /,"")}).join(" ");
+      h+='<div class="bl"><div class="bl-l">Cena visual</div><p class="c">'+esc(vis)+'</p></div>';
+      h+='<div class="bl locu"><div class="bl-l">Locução · as marcas ▶ mostram onde cada cena entra</div><p class="lc">'+loc+'</p></div><div class="cenas-h">Cenas de apoio</div>';
+      t.b.forEach(function(b,k){
+        var P=prompts(b),sr=(SRC[t.t]||[])[k];
+        h+='<div class="bl"><div class="cena-top"><span class="cena-tr">▶ Cena '+(k+1)+' · entra em <b>“'+esc(b.f[0])+'”</b></span><span class="cena-tp '+(sr?'real':P.tp)+'">'+(sr?'Imagem do PDF':P.rot)+'</span></div><p class="tl"><b class="bl-l">Na tela</b>'+esc(b.t)+'</p>'+(sr?'<div class="img"><b>Usar imagem do PDF</b>'+esc(sr)+'</div>':pbox("Prompt de imagem",P.img)+(P.busca.indexOf("Não se aplica")===0?'':pbox("Busca em banco de imagens",P.busca)))+pbox("Prompt de animação · até 4 s",sr?"Anime a imagem do PDF indicada acima por 4 segundos, com aproximação muito lenta (dolly in), sem alterar o conteúdo da imagem, sem acrescentar pessoas, objetos ou texto. Movimento mínimo, luz estável.":P.anim)+'</div>';
+      });
+      h+='</div>';
+      t.lac.forEach(function(l){h+='<div class="lac"><b>A confirmar:</b> '+esc(l)+'</div>';lacs.push("Vídeo "+vn+": "+l)});
+    }else if(t.k==="conteudo"){
+      ntel++;cT++;label="Tela · "+t.ti;h=telaHtml(t);
+      t.lac.forEach(function(l){lacs.push("Tela "+t.ti+": "+l)});
+    }else if(ACTK[t.k]){
+      qn++;cQ++;label="Atividade "+qn+" · "+t.ti;h=actHtml(t,qn);
+      (t.lac||[]).forEach(function(l){lacs.push("Atividade "+qn+": "+l)});
+    }else if(t.k==="capa"){
+      label="Capa · "+t.ti;
+      h+='<div class="top"><span class="tag capa">Capa do módulo</span></div><h3>'+esc(t.ti)+'</h3><div class="img"><b>Imagem</b>'+esc(t.im)+'</div>';
+    }
+    var c=CAT[t.k];
+    items+='<article class="tela '+t.k+'" id="'+id+'" data-cat="'+c+'">'+h+'</article>';
+    if(t.k!=="capa")nav+='<a href="#'+id+'"><b>'+(t.k==="video"?"Vídeo "+vn:ACTK[t.k]?"Atividade "+qn:"Tela")+'</b><span>'+esc(label.replace(/^(Vídeo|Atividade|Tela) ?\d* ?(· )?/,"")||label)+'</span>'+(t.k==="video"?'':'<i class="nt '+c+'">'+(c==="interativo"?"jogo":"tela")+'</i>')+'</a>';
+  });
+  mh+='<section class="mod" id="m'+mn+'"><div class="mh2"><span class="n">'+mn+'</span><h2>'+esc(m.nome)+'</h2><span class="c">'+cV+' vídeos · '+cT+' telas · '+cQ+' atividade</span></div><p class="md">'+esc(m.desc)+'</p>'+items+'</section>';
+});
+document.getElementById("nav").innerHTML=nav;
+document.getElementById("mods").innerHTML=mh;
+var mt=Math.floor(secT/60),rs=secT%60;
+document.getElementById("stats").innerHTML=[[MODS.length,"módulos"],[vn,"vídeos"],["≈ "+mt+" min","de vídeo"],[ntel,"telas de conteúdo"],[qn,"atividades"],[lacs.length,"dúvidas marcadas"]].map(function(s){return '<div class="stat"><b>'+s[0]+'</b><span>'+s[1]+'</span></div>'}).join("");
+document.getElementById("pend").innerHTML=PEND.map(function(p){return '<li>'+p+'</li>'}).join("");
+var fl=[["todos","Todas"],["video","Vídeos"],["texto","Telas de conteúdo"],["interativo","Atividades"],["capa","Capas"]],fh=document.getElementById("filters");
+fl.forEach(function(f,i){var b=document.createElement("button");b.className="chip";b.type="button";b.textContent=f[1];b.setAttribute("aria-pressed",i===0?"true":"false");
+ b.onclick=function(){[].forEach.call(fh.children,function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");
+  [].forEach.call(document.querySelectorAll(".tela"),function(t){t.hidden=!(f[0]==="todos"||t.dataset.cat===f[0])})};fh.appendChild(b)});
+</script>
+
+</body></html>
