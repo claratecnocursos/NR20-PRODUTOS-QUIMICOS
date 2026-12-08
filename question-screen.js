@@ -1183,8 +1183,8 @@
     }).join('');
     /* Destaques em negrito via **texto** no JSON */
     textHtml = textHtml.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-    var photo = card.photo || 'img/3x4.png';
-    var logo = card.logo || 'img/NOVA LOGO TECNOCURSOS 1.png';
+    var photo = card.photo || 'assets/fotos/LOGO.png';
+    var logo = card.logo || 'assets/fotos/LOGO.png';
     var name = card.name || 'Operador';
     var role = card.role || 'Operador Autorizado';
     return `

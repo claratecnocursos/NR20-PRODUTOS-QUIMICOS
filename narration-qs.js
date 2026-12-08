@@ -3,13 +3,13 @@
  *
  * COMO FUNCIONA
  * O navegador NÃO chama a API. Ele apenas toca um mp3 já gravado em
- * audios/. Os arquivos são gerados pelo generate-audios-proxy.js
- * (script de terminal), via o proxy TecnoCursos + ElevenLabs.
+ * audios/. Os arquivos são gerados pelo generate-qs-audios-proxy.js
+ * (script de terminal), via ElevenLabs ou o proxy TecnoCursos.
  *
  * Vantagem: nenhum token no navegador, nada é gerado duas vezes, toca na hora
  * e funciona offline.
  *
- * Para gerar/atualizar os áudios, veja as instruções no generate-audios.js.
+ * Para gerar/atualizar: node generate-qs-audios-proxy.js --module=1
  *
  * Ligado em todas as telas (CONFIG.enabledPages = null). Para limitar a
  * algumas, troque por uma lista de chaves, ex.: ['home', 'm1-cover'].
@@ -121,7 +121,7 @@
       .catch(function () {
         console.warn(
           '[narração] áudio não encontrado: ' + url +
-          ' — rode "node generate-audios.js" para gerar.'
+          ' — rode "node generate-qs-audios-proxy.js --module=N" para gerar.'
         );
         if (id === state.playId) stopSpeech();
         return false;

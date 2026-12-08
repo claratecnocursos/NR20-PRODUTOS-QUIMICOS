@@ -1,7 +1,7 @@
 /**
  * Texto da narração — usado nos dois lados:
  *  - no navegador, para saber qual áudio tocar
- *  - no generate-audios.js, para gerar esse mesmo áudio
+ *  - no generate-qs-audios-proxy.js, para gerar esse mesmo áudio
  *
  * Como o texto sai daqui nos dois casos, o arquivo gravado em disco é sempre
  * o que a tela espera ouvir. Se mudar o conteúdo, apague o mp3 e gere de novo.
