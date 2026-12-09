@@ -794,33 +794,49 @@
         <b>${esc(it.title || '')}</b>
       </button>`;
     }).join('');
+    var media = data.image
+      ? `<div class="qs-defs-right qs-pal-right">
+          <figure class="qs-defs-media">
+            <button type="button" class="qs-zoom-hit" data-qs-zoom="${esc(data.image)}" data-qs-zoom-alt="${esc(data.imageAlt || data.title || '')}" aria-label="Ampliar imagem">
+              <img src="${esc(data.image)}" alt="${esc(data.imageAlt || data.title || '')}" loading="eager" decoding="async">
+              <span class="qs-zoom-fab" aria-hidden="true">${zoomIcon()}</span>
+            </button>
+          </figure>
+          ${data.note ? `<div class="qs-defs-note"><span class="qs-defs-note-ico qs-pal-note-ico" aria-hidden="true">${esc(data.noteIcon || '♻')}</span><span>${esc(typeof data.note === 'string' ? data.note : (data.note.text || ''))}</span></div>` : ''}
+        </div>`
+      : '';
     return `
-      <article class="qs-screen is-content is-palette" data-qs-root data-type="content">
+      <article class="qs-screen is-content is-palette${data.image ? ' has-media' : ''}" data-qs-root data-type="content">
         <div class="qs-pal${deviceTone(first.tone) ? ' is-tone-' + deviceTone(first.tone) : ''}" data-qs-pal-root>
-          <header class="qs-pal-head">
-            ${data.kicker ? `<span class="qs-pal-pill">${esc(data.kicker)}</span>` : ''}
-            <h2 class="qs-pal-title">${accentTitle(data)}</h2>
-            ${data.body ? `<p class="qs-pal-lead">${esc(data.body)}</p>` : ''}
-          </header>
-          <div class="qs-pal-grid count-${items.length}" data-qs-pal-grid>${chips}</div>
-          <aside class="qs-pal-panel" data-qs-pal-panel>
-            <span class="qs-pal-pipe" aria-hidden="true"><i data-qs-pal-ico>${esc(first.icon || '')}</i></span>
-            <div>
-              <h3 data-qs-pal-title>${esc(first.title || '')}</h3>
-              <p data-qs-pal-text>${esc(first.text || '')}</p>
-            </div>
-            <span class="qs-pal-prog" data-qs-pal-prog>1 / ${items.length}</span>
-          </aside>
+          <div class="qs-pal-left">
+            <header class="qs-pal-head">
+              ${data.kicker ? `<span class="qs-pal-pill">${esc(data.kicker)}</span>` : ''}
+              <h2 class="qs-pal-title">${accentTitle(data)}</h2>
+              ${data.body ? `<p class="qs-pal-lead">${esc(data.body)}</p>` : ''}
+            </header>
+            <div class="qs-pal-grid count-${items.length}" data-qs-pal-grid>${chips}</div>
+            <aside class="qs-pal-panel" data-qs-pal-panel>
+              <span class="qs-pal-pipe" aria-hidden="true"><i data-qs-pal-ico>${esc(first.icon || '')}</i></span>
+              <div>
+                <h3 data-qs-pal-title>${esc(first.title || '')}</h3>
+                <p data-qs-pal-text>${esc(first.text || '')}</p>
+              </div>
+              <span class="qs-pal-prog" data-qs-pal-prog>1 / ${items.length}</span>
+            </aside>
+          </div>
+          ${media}
         </div>
       </article>`;
   }
 
   function matrixHTML(data) {
     var items = Array.isArray(data.items) ? data.items : [];
+    var noHero = !!data.noHero;
     var hero = items[0] || {};
-    var rest = items.slice(1);
+    var rest = noHero ? items : items.slice(1);
+    var offset = noHero ? 0 : 1;
     var rows = rest.map(function (it, i) {
-      return `<button type="button" class="qs-mx-row" data-qs-mx="${i + 1}" aria-expanded="false">
+      return `<button type="button" class="qs-mx-row" data-qs-mx="${i + offset}" aria-expanded="false">
         <span class="qs-mx-agent">
           <i aria-hidden="true">${esc(it.icon || '')}</i>
           <b>${esc(it.title || '')}</b>
@@ -832,23 +848,37 @@
         </span>
       </button>`;
     }).join('');
+    var media = data.image
+      ? `<div class="qs-defs-right qs-mx-right">
+          <figure class="qs-defs-media">
+            <button type="button" class="qs-zoom-hit" data-qs-zoom="${esc(data.image)}" data-qs-zoom-alt="${esc(data.imageAlt || data.title || '')}" aria-label="Ampliar imagem">
+              <img src="${esc(data.image)}" alt="${esc(data.imageAlt || data.title || '')}" loading="eager" decoding="async">
+              <span class="qs-zoom-fab" aria-hidden="true">${zoomIcon()}</span>
+            </button>
+          </figure>
+          ${data.note ? `<div class="qs-defs-note"><span class="qs-defs-note-ico" aria-hidden="true">⚠</span><span>${esc(typeof data.note === 'string' ? data.note : (data.note.text || ''))}</span></div>` : ''}
+        </div>`
+      : '';
     return `
-      <article class="qs-screen is-content is-matrix" data-qs-root data-type="content">
+      <article class="qs-screen is-content is-matrix${data.image ? ' has-media' : ''}" data-qs-root data-type="content">
         <div class="qs-mx" data-qs-mx-root>
-          <header class="qs-mx-head">
-            ${data.kicker ? `<span class="qs-mx-pill">${esc(data.kicker)}</span>` : ''}
-            <h2 class="qs-mx-title">${accentTitle(data)}</h2>
-            ${data.body ? `<p class="qs-mx-lead">${esc(data.body)}</p>` : ''}
-          </header>
-          <div class="qs-mx-hero" data-qs-mx="0" data-qs-mx-hero>
-            <span class="qs-mx-hero-ico" aria-hidden="true">${esc(hero.icon || '!')}</span>
-            <div>
-              <h3>${esc(hero.title || '')}</h3>
-              <p>${esc(hero.text || '')}</p>
-            </div>
+          <div class="qs-mx-left">
+            <header class="qs-mx-head">
+              ${data.kicker ? `<span class="qs-mx-pill">${esc(data.kicker)}</span>` : ''}
+              <h2 class="qs-mx-title">${accentTitle(data)}</h2>
+              ${data.body ? `<p class="qs-mx-lead">${esc(data.body)}</p>` : ''}
+            </header>
+            ${noHero ? '' : `<div class="qs-mx-hero" data-qs-mx="0" data-qs-mx-hero>
+              <span class="qs-mx-hero-ico" aria-hidden="true">${esc(hero.icon || '!')}</span>
+              <div>
+                <h3>${esc(hero.title || '')}</h3>
+                <p>${esc(hero.text || '')}</p>
+              </div>
+            </div>`}
+            <div class="qs-mx-list" data-qs-mx-list>${rows}</div>
+            <p class="qs-mx-hint" data-qs-mx-hint>Toque cada linha para revelar o efeito.</p>
           </div>
-          <div class="qs-mx-list" data-qs-mx-list>${rows}</div>
-          <p class="qs-mx-hint" data-qs-mx-hint>Toque cada linha para revelar o efeito.</p>
+          ${media}
         </div>
       </article>`;
   }
@@ -865,17 +895,31 @@
         <span class="qs-lad-chev" aria-hidden="true">▾</span>
       </button>`;
     }).join('');
+    var media = data.image
+      ? `<div class="qs-defs-right qs-lad-right">
+          <figure class="qs-defs-media">
+            <button type="button" class="qs-zoom-hit" data-qs-zoom="${esc(data.image)}" data-qs-zoom-alt="${esc(data.imageAlt || data.title || '')}" aria-label="Ampliar imagem">
+              <img src="${esc(data.image)}" alt="${esc(data.imageAlt || data.title || '')}" loading="eager" decoding="async">
+              <span class="qs-zoom-fab" aria-hidden="true">${zoomIcon()}</span>
+            </button>
+          </figure>
+          ${data.note ? `<div class="qs-defs-note"><span class="qs-defs-note-ico" aria-hidden="true">💡</span><p>${esc(data.note)}</p></div>` : ''}
+        </div>`
+      : '';
     return `
-      <article class="qs-screen is-content is-ladder" data-qs-root data-type="content">
+      <article class="qs-screen is-content is-ladder${data.image ? ' has-media' : ''}" data-qs-root data-type="content">
         <div class="qs-lad" data-qs-lad-root>
-          <header class="qs-lad-head">
-            ${data.kicker ? `<span class="qs-lad-pill">${esc(data.kicker)}</span>` : ''}
-            <h2 class="qs-lad-title">${accentTitle(data)}</h2>
-            ${data.body ? `<p class="qs-lad-lead">${esc(data.body)}</p>` : ''}
-            <div class="qs-lad-axis" aria-hidden="true"><span>Prioridade</span><i></i><span>Último recurso</span></div>
-          </header>
-          <div class="qs-lad-stack" data-qs-lad-stack>${rungs}</div>
-          <p class="qs-lad-hint" data-qs-lad-hint>Abra cada degrau da hierarquia.</p>
+          <div class="qs-lad-left">
+            <header class="qs-lad-head">
+              ${data.kicker ? `<span class="qs-lad-pill">${esc(data.kicker)}</span>` : ''}
+              <h2 class="qs-lad-title">${accentTitle(data)}</h2>
+              ${data.body ? `<p class="qs-lad-lead">${esc(data.body)}</p>` : ''}
+              <div class="qs-lad-axis" aria-hidden="true"><span>Prioridade</span><i></i><span>Último recurso</span></div>
+            </header>
+            <div class="qs-lad-stack" data-qs-lad-stack>${rungs}</div>
+            <p class="qs-lad-hint" data-qs-lad-hint>Abra cada degrau da hierarquia.</p>
+          </div>
+          ${media}
         </div>
       </article>`;
   }
@@ -926,16 +970,30 @@
         </span>
       </button>`;
     }).join('');
+    var media = data.image
+      ? `<div class="qs-defs-right qs-tiles-right">
+          <figure class="qs-defs-media">
+            <button type="button" class="qs-zoom-hit" data-qs-zoom="${esc(data.image)}" data-qs-zoom-alt="${esc(data.imageAlt || data.title || '')}" aria-label="Ampliar imagem">
+              <img src="${esc(data.image)}" alt="${esc(data.imageAlt || data.title || '')}" loading="eager" decoding="async">
+              <span class="qs-zoom-fab" aria-hidden="true">${zoomIcon()}</span>
+            </button>
+          </figure>
+          ${data.note ? `<div class="qs-defs-note"><span class="qs-defs-note-ico" aria-hidden="true">💡</span><p>${esc(data.note)}</p></div>` : ''}
+        </div>`
+      : '';
     return `
-      <article class="qs-screen is-content is-tiles" data-qs-root data-type="content">
+      <article class="qs-screen is-content is-tiles${data.image ? ' has-media' : ''}" data-qs-root data-type="content">
         <div class="qs-tiles" data-qs-tiles-root>
-          <header class="qs-tiles-head">
-            ${data.kicker ? `<span class="qs-tiles-pill">${esc(data.kicker)}</span>` : ''}
-            <h2 class="qs-tiles-title">${accentTitle(data)}</h2>
-            ${data.body ? `<p class="qs-tiles-lead">${esc(data.body)}</p>` : ''}
-          </header>
-          <div class="qs-tiles-grid count-${items.length}" data-qs-tiles-grid>${tiles}</div>
-          <p class="qs-tiles-hint" data-qs-tiles-hint>Abra cada classe de produto.</p>
+          <div class="qs-tiles-left">
+            <header class="qs-tiles-head">
+              ${data.kicker ? `<span class="qs-tiles-pill">${esc(data.kicker)}</span>` : ''}
+              <h2 class="qs-tiles-title">${accentTitle(data)}</h2>
+              ${data.body ? `<p class="qs-tiles-lead">${esc(data.body)}</p>` : ''}
+            </header>
+            <div class="qs-tiles-grid count-${items.length}" data-qs-tiles-grid>${tiles}</div>
+            <p class="qs-tiles-hint" data-qs-tiles-hint>Abra cada classe de produto.</p>
+          </div>
+          ${media}
         </div>
       </article>`;
   }
@@ -950,21 +1008,267 @@
         <b>${esc(it.title || '')}</b>
       </button>`;
     }).join('');
+    var media = data.image
+      ? `<div class="qs-defs-right qs-flow-media">
+          <figure class="qs-defs-media">
+            <button type="button" class="qs-zoom-hit" data-qs-zoom="${esc(data.image)}" data-qs-zoom-alt="${esc(data.imageAlt || data.title || '')}" aria-label="Ampliar imagem">
+              <img src="${esc(data.image)}" alt="${esc(data.imageAlt || data.title || '')}" loading="eager" decoding="async">
+              <span class="qs-zoom-fab" aria-hidden="true">${zoomIcon()}</span>
+            </button>
+          </figure>
+          ${data.note ? `<div class="qs-defs-note"><span class="qs-defs-note-ico" aria-hidden="true">♻</span><p>${esc(data.note)}</p></div>` : ''}
+        </div>`
+      : '';
+    var mainCol = `
+          <div class="qs-flow-main">
+            <header class="qs-flow-head">
+              ${data.kicker ? `<span class="qs-flow-pill">${esc(data.kicker)}</span>` : ''}
+              <h2 class="qs-flow-title">${accentTitle(data)}</h2>
+              ${data.body ? `<p class="qs-flow-lead">${esc(data.body)}</p>` : ''}
+            </header>
+            <div class="qs-flow-path" data-qs-flow-path>${steps}</div>
+            <article class="qs-flow-panel" data-qs-flow-panel>
+              <span class="qs-flow-tag" data-qs-flow-tag>${esc(first.icon || '1')}</span>
+              <h3 data-qs-flow-title>${esc(first.title || '')}</h3>
+              <p data-qs-flow-text>${esc(first.text || '')}</p>
+            </article>
+            <p class="qs-flow-hint" data-qs-flow-hint>1 de ${items.length} pilares</p>
+          </div>`;
+    var leftMedia = data.image && data.imageSide === 'left';
     return `
-      <article class="qs-screen is-content is-flow" data-qs-root data-type="content">
+      <article class="qs-screen is-content is-flow${data.image ? ' has-media' : ''}${leftMedia ? ' is-media-left' : ''}" data-qs-root data-type="content">
         <div class="qs-flow" data-qs-flow-root>
-          <header class="qs-flow-head">
-            ${data.kicker ? `<span class="qs-flow-pill">${esc(data.kicker)}</span>` : ''}
-            <h2 class="qs-flow-title">${accentTitle(data)}</h2>
-            ${data.body ? `<p class="qs-flow-lead">${esc(data.body)}</p>` : ''}
-          </header>
-          <div class="qs-flow-path" data-qs-flow-path>${steps}</div>
-          <article class="qs-flow-panel" data-qs-flow-panel>
-            <span class="qs-flow-tag" data-qs-flow-tag>${esc(first.icon || '1')}</span>
-            <h3 data-qs-flow-title>${esc(first.title || '')}</h3>
-            <p data-qs-flow-text>${esc(first.text || '')}</p>
-          </article>
-          <p class="qs-flow-hint" data-qs-flow-hint>1 de ${items.length} atividades</p>
+          ${leftMedia ? media + mainCol : mainCol + media}
+        </div>
+      </article>`;
+  }
+
+  function routeHTML(data) {
+    var items = Array.isArray(data.items) ? data.items : [];
+    var first = items[0] || {};
+    var stops = items.map(function (it, i) {
+      return `<button type="button" class="qs-rt-stop${i === 0 ? ' is-on is-seen' : ''}" data-qs-rt="${i}" aria-pressed="${i === 0 ? 'true' : 'false'}">
+        <span class="qs-rt-node">
+          <i aria-hidden="true">${esc(it.icon || String(i + 1))}</i>
+          <b>${i + 1}</b>
+        </span>
+        <strong>${esc(it.title || '')}</strong>
+      </button>`;
+    }).join('');
+    var crumbs = items.map(function (it, i) {
+      return `<span class="qs-rt-crumb${i === 0 ? ' is-on' : ''}" data-qs-rt-crumb="${i}">${esc(it.place || it.title || '')}</span>`;
+    }).join('<span class="qs-rt-arrow" aria-hidden="true">➔</span>');
+    var media = data.image
+      ? `<div class="qs-defs-right qs-rt-right">
+          <figure class="qs-defs-media">
+            <button type="button" class="qs-zoom-hit" data-qs-zoom="${esc(data.image)}" data-qs-zoom-alt="${esc(data.imageAlt || data.title || '')}" aria-label="Ampliar imagem">
+              <img src="${esc(data.image)}" alt="${esc(data.imageAlt || data.title || '')}" loading="eager" decoding="async">
+              <span class="qs-zoom-fab" aria-hidden="true">${zoomIcon()}</span>
+            </button>
+          </figure>
+          ${data.note ? `<div class="qs-defs-note"><span class="qs-defs-note-ico qs-rt-note-ico" aria-hidden="true">${esc(data.noteIcon || '✓')}</span><span>${esc(typeof data.note === 'string' ? data.note : (data.note.text || ''))}</span></div>` : ''}
+        </div>`
+      : '';
+    return `
+      <article class="qs-screen is-content is-route${data.image ? ' has-media' : ''}" data-qs-root data-type="content">
+        <div class="qs-rt" data-qs-rt-root>
+          <div class="qs-rt-left">
+            <header class="qs-rt-head">
+              ${data.kicker ? `<span class="qs-rt-pill">${esc(data.kicker)}</span>` : ''}
+              <h2 class="qs-rt-title">${accentTitle(data)}</h2>
+              ${data.body ? `<p class="qs-rt-lead">${esc(data.body)}</p>` : ''}
+            </header>
+            <div class="qs-rt-track" role="tablist" aria-label="Etapas do caminho">
+              <div class="qs-rt-line" aria-hidden="true"><span class="qs-rt-fill" data-qs-rt-fill style="width:0%"></span></div>
+              <div class="qs-rt-stops">${stops}</div>
+            </div>
+            <section class="qs-rt-card" data-qs-rt-card>
+              <div class="qs-rt-card-top">
+                <span class="qs-rt-step-badge" data-qs-rt-badge>Etapa 1 de ${items.length}</span>
+                <span class="qs-rt-tag" data-qs-rt-tag>${esc(first.tag || '')}</span>
+              </div>
+              <div class="qs-rt-card-body">
+                <span class="qs-rt-card-ico" data-qs-rt-ico aria-hidden="true">${esc(first.icon || '1')}</span>
+                <div class="qs-rt-card-copy">
+                  <h3 data-qs-rt-title>${esc(first.title || '')}</h3>
+                  <p data-qs-rt-text>${esc(first.text || '')}</p>
+                </div>
+              </div>
+              <div class="qs-rt-crumbs" data-qs-rt-crumbs>${crumbs}</div>
+              <div class="qs-rt-nav">
+                <button type="button" class="qs-rt-btn" data-qs-rt-prev disabled>← Anterior</button>
+                <span class="qs-rt-hint" data-qs-rt-hint>1 de ${items.length} etapas</span>
+                <button type="button" class="qs-rt-btn is-next" data-qs-rt-next>Próxima etapa →</button>
+              </div>
+            </section>
+          </div>
+          ${media}
+        </div>
+      </article>`;
+  }
+
+  function commandHTML(data) {
+    var items = Array.isArray(data.items) ? data.items : [];
+    var first = items[0] || {};
+    var cards = items.map(function (it, i) {
+      var isCrit = it.tone === 'vermelho';
+      return `<button type="button" class="qs-cmd-card${i === 0 ? ' is-on is-seen' : ''}${isCrit ? ' is-crit' : ''}" data-qs-cmd="${i}" aria-pressed="${i === 0 ? 'true' : 'false'}">
+        <span class="qs-cmd-top">
+          <span class="qs-cmd-num">${esc(it.icon || String(i + 1))}</span>
+          <span class="qs-cmd-tag">${esc(it.tag || (isCrit ? 'Crítico' : 'Protocolo'))}</span>
+          <span class="qs-cmd-check" aria-hidden="true">✓</span>
+        </span>
+        <strong class="qs-cmd-name">${esc(it.title || '')}</strong>
+      </button>`;
+    }).join('');
+    var media = data.image
+      ? `<div class="qs-defs-right qs-cmd-right">
+          <figure class="qs-defs-media">
+            <button type="button" class="qs-zoom-hit" data-qs-zoom="${esc(data.image)}" data-qs-zoom-alt="${esc(data.imageAlt || data.title || '')}" aria-label="Ampliar imagem">
+              <img src="${esc(data.image)}" alt="${esc(data.imageAlt || data.title || '')}" loading="eager" decoding="async">
+              <span class="qs-zoom-fab" aria-hidden="true">${zoomIcon()}</span>
+            </button>
+          </figure>
+          ${data.note ? `<div class="qs-defs-note"><span class="qs-defs-note-ico" aria-hidden="true">${esc(data.noteIcon || '⚠')}</span><span>${esc(typeof data.note === 'string' ? data.note : (data.note.text || ''))}</span></div>` : ''}
+        </div>`
+      : '';
+    var firstCrit = first.tone === 'vermelho';
+    return `
+      <article class="qs-screen is-content is-command${data.image ? ' has-media' : ''}" data-qs-root data-type="content">
+        <div class="qs-cmd" data-qs-cmd-root>
+          <div class="qs-cmd-left">
+            <header class="qs-cmd-head">
+              ${data.kicker ? `<span class="qs-cmd-pill">${esc(data.kicker)}</span>` : ''}
+              <h2 class="qs-cmd-title">${accentTitle(data)}</h2>
+              ${data.body ? `<p class="qs-cmd-lead">${esc(data.body)}</p>` : ''}
+            </header>
+            <div class="qs-cmd-grid count-${items.length}">${cards}</div>
+            <aside class="qs-cmd-panel${firstCrit ? ' is-crit' : ''}" data-qs-cmd-panel>
+              <span class="qs-cmd-pnum" data-qs-cmd-pnum>${esc(first.icon || '1')}</span>
+              <div class="qs-cmd-pbody">
+                <h3 data-qs-cmd-ptitle>${esc(first.title || '')}</h3>
+                <p data-qs-cmd-ptext>${esc(first.text || '')}</p>
+              </div>
+              <span class="qs-cmd-prog" data-qs-cmd-prog>1 / ${items.length}</span>
+            </aside>
+          </div>
+          ${media}
+        </div>
+      </article>`;
+  }
+
+  function actionsplitHTML(data) {
+    var items = Array.isArray(data.items) ? data.items : [];
+    var first = items[0] || {};
+    var doCards = [];
+    var avoidCards = [];
+    items.forEach(function (it, i) {
+      var isAvoid = it.level === 'danger';
+      var card = `<button type="button" class="qs-as-btn${i === 0 ? ' is-on is-seen' : ''}${isAvoid ? ' is-avoid' : ' is-do'}" data-qs-as="${i}" aria-pressed="${i === 0 ? 'true' : 'false'}">
+        <span class="qs-as-ico" aria-hidden="true">${esc(it.icon || (isAvoid ? '✕' : String(i + 1)))}</span>
+        <b class="qs-as-name">${esc(it.title || '')}</b>
+        <span class="qs-as-seen" aria-hidden="true">✓</span>
+      </button>`;
+      if (isAvoid) avoidCards.push(card);
+      else doCards.push(card);
+    });
+    var media = data.image
+      ? `<div class="qs-defs-right qs-as-right">
+          <figure class="qs-defs-media">
+            <button type="button" class="qs-zoom-hit" data-qs-zoom="${esc(data.image)}" data-qs-zoom-alt="${esc(data.imageAlt || data.title || '')}" aria-label="Ampliar imagem">
+              <img src="${esc(data.image)}" alt="${esc(data.imageAlt || data.title || '')}" loading="eager" decoding="async">
+              <span class="qs-zoom-fab" aria-hidden="true">${zoomIcon()}</span>
+            </button>
+          </figure>
+          ${data.note ? `<div class="qs-defs-note"><span class="qs-defs-note-ico" aria-hidden="true">${esc(data.noteIcon || '⚠')}</span><span>${esc(typeof data.note === 'string' ? data.note : (data.note.text || ''))}</span></div>` : ''}
+        </div>`
+      : '';
+    var firstAvoid = first.level === 'danger';
+    return `
+      <article class="qs-screen is-content is-actionsplit${data.image ? ' has-media' : ''}" data-qs-root data-type="content">
+        <div class="qs-as" data-qs-as-root>
+          <div class="qs-as-left">
+            <header class="qs-as-head">
+              ${data.kicker ? `<span class="qs-as-pill">${esc(data.kicker)}</span>` : ''}
+              <h2 class="qs-as-title">${accentTitle(data)}</h2>
+              ${data.body ? `<p class="qs-as-lead">${esc(data.body)}</p>` : ''}
+            </header>
+            <div class="qs-as-groups">
+              <section class="qs-as-group is-do">
+                <h3 class="qs-as-gtitle"><i aria-hidden="true">✓</i> O que fazer</h3>
+                <div class="qs-as-list">${doCards.join('')}</div>
+              </section>
+              <section class="qs-as-group is-avoid">
+                <h3 class="qs-as-gtitle"><i aria-hidden="true">✕</i> O que evitar</h3>
+                <div class="qs-as-list">${avoidCards.join('')}</div>
+              </section>
+            </div>
+            <aside class="qs-as-panel${firstAvoid ? ' is-avoid' : ' is-do'}" data-qs-as-panel>
+              <span class="qs-as-pbadge" data-qs-as-badge>${firstAvoid ? 'Evitar' : 'Fazer'}</span>
+              <div class="qs-as-pbody">
+                <h4 data-qs-as-title>${esc(first.title || '')}</h4>
+                <p data-qs-as-text>${esc(first.text || '')}</p>
+              </div>
+              <span class="qs-as-prog" data-qs-as-prog>1 / ${items.length}</span>
+            </aside>
+          </div>
+          ${media}
+        </div>
+      </article>`;
+  }
+
+  function flipgridHTML(data) {
+    var items = Array.isArray(data.items) ? data.items : [];
+    var labelMap = { danger: 'Proibido', warn: 'Atenção', ok: 'Obrigatório', info: 'Orientação' };
+    var cards = items.map(function (it, i) {
+      var lv = it.level || 'info';
+      var tag = it.tag || labelMap[lv] || 'Alerta';
+      return `<button type="button" class="qs-fg-card is-level-${esc(lv)}" data-qs-fg="${i}" aria-pressed="false">
+        <span class="qs-fg-inner">
+          <span class="qs-fg-face qs-fg-front">
+            <span class="qs-fg-top">
+              <span class="qs-fg-tag">${esc(tag)}</span>
+              <span class="qs-fg-check" aria-hidden="true">✓</span>
+            </span>
+            <span class="qs-fg-ico" aria-hidden="true">${esc(it.icon || '!')}</span>
+            <strong class="qs-fg-title">${esc(it.title || '')}</strong>
+            <span class="qs-fg-cue">Toque para virar ↻</span>
+          </span>
+          <span class="qs-fg-face qs-fg-back">
+            <span class="qs-fg-back-head">
+              <span class="qs-fg-tag">${esc(tag)}</span>
+              <b>${esc(it.title || '')}</b>
+            </span>
+            <span class="qs-fg-text">${esc(it.text || '')}</span>
+            <span class="qs-fg-cue">Toque para voltar ↺</span>
+          </span>
+        </span>
+      </button>`;
+    }).join('');
+    var media = data.image
+      ? `<div class="qs-defs-right qs-fg-right">
+          <figure class="qs-defs-media">
+            <button type="button" class="qs-zoom-hit" data-qs-zoom="${esc(data.image)}" data-qs-zoom-alt="${esc(data.imageAlt || data.title || '')}" aria-label="Ampliar imagem">
+              <img src="${esc(data.image)}" alt="${esc(data.imageAlt || data.title || '')}" loading="eager" decoding="async">
+              <span class="qs-zoom-fab" aria-hidden="true">${zoomIcon()}</span>
+            </button>
+          </figure>
+          ${data.note ? `<div class="qs-defs-note"><span class="qs-defs-note-ico" aria-hidden="true">${esc(data.noteIcon || '⚠')}</span><span>${esc(typeof data.note === 'string' ? data.note : (data.note.text || ''))}</span></div>` : ''}
+        </div>`
+      : '';
+    return `
+      <article class="qs-screen is-content is-flipgrid${data.image ? ' has-media' : ''}" data-qs-root data-type="content">
+        <div class="qs-fg" data-qs-fg-root>
+          <div class="qs-fg-left">
+            <header class="qs-fg-head">
+              ${data.kicker ? `<span class="qs-fg-pill">${esc(data.kicker)}</span>` : ''}
+              <h2 class="qs-fg-h2">${accentTitle(data)}</h2>
+              ${data.body ? `<p class="qs-fg-lead">${esc(data.body)}</p>` : ''}
+            </header>
+            <div class="qs-fg-grid count-${items.length}" data-qs-fg-grid>${cards}</div>
+            <p class="qs-fg-hint" data-qs-fg-hint>0 de ${items.length} cartões conferidos</p>
+          </div>
+          ${media}
         </div>
       </article>`;
   }
@@ -983,16 +1287,30 @@
         <span class="qs-al-open" aria-hidden="true">+</span>
       </button>`;
     }).join('');
+    var media = data.image
+      ? `<div class="qs-defs-right qs-al-right">
+          <figure class="qs-defs-media">
+            <button type="button" class="qs-zoom-hit" data-qs-zoom="${esc(data.image)}" data-qs-zoom-alt="${esc(data.imageAlt || data.title || '')}" aria-label="Ampliar imagem">
+              <img src="${esc(data.image)}" alt="${esc(data.imageAlt || data.title || '')}" loading="eager" decoding="async">
+              <span class="qs-zoom-fab" aria-hidden="true">${zoomIcon()}</span>
+            </button>
+          </figure>
+          ${data.note ? `<div class="qs-defs-note"><span class="qs-defs-note-ico" aria-hidden="true">⚠</span><p>${esc(data.note)}</p></div>` : ''}
+        </div>`
+      : '';
     return `
-      <article class="qs-screen is-content is-alerts" data-qs-root data-type="content">
+      <article class="qs-screen is-content is-alerts${data.image ? ' has-media' : ''}" data-qs-root data-type="content">
         <div class="qs-al" data-qs-al-root>
-          <header class="qs-al-head">
-            ${data.kicker ? `<span class="qs-al-pill">${esc(data.kicker)}</span>` : ''}
-            <h2 class="qs-al-title">${accentTitle(data)}</h2>
-            ${data.body ? `<p class="qs-al-lead">${esc(data.body)}</p>` : ''}
-          </header>
-          <div class="qs-al-stack" data-qs-al-stack>${rows}</div>
-          <p class="qs-al-hint" data-qs-al-hint>Abra cada alerta de descarte e emergência.</p>
+          <div class="qs-al-left">
+            <header class="qs-al-head">
+              ${data.kicker ? `<span class="qs-al-pill">${esc(data.kicker)}</span>` : ''}
+              <h2 class="qs-al-title">${accentTitle(data)}</h2>
+              ${data.body ? `<p class="qs-al-lead">${esc(data.body)}</p>` : ''}
+            </header>
+            <div class="qs-al-stack" data-qs-al-stack>${rows}</div>
+            <p class="qs-al-hint" data-qs-al-hint>Abra cada alerta de descarte e emergência.</p>
+          </div>
+          ${media}
         </div>
       </article>`;
   }
@@ -1079,15 +1397,34 @@
       </article>`;
     }).join('');
     var media = data.image
-      ? `<figure class="qs-defs-media">
-          <button type="button" class="qs-zoom-hit" data-qs-zoom="${esc(data.image)}" data-qs-zoom-alt="${esc(data.imageAlt || data.title || '')}" aria-label="Ampliar imagem">
-            <img src="${esc(data.image)}" alt="${esc(data.imageAlt || data.title || '')}" loading="eager" decoding="async">
-            <span class="qs-zoom-fab" aria-hidden="true">${zoomIcon()}</span>
-          </button>
-        </figure>`
+      ? `<div class="qs-defs-right">
+          <figure class="qs-defs-media">
+            <button type="button" class="qs-zoom-hit" data-qs-zoom="${esc(data.image)}" data-qs-zoom-alt="${esc(data.imageAlt || data.title || '')}" aria-label="Ampliar imagem">
+              <img src="${esc(data.image)}" alt="${esc(data.imageAlt || data.title || '')}" loading="eager" decoding="async">
+              <span class="qs-zoom-fab" aria-hidden="true">${zoomIcon()}</span>
+            </button>
+          </figure>
+          ${data.note ? `<div class="qs-defs-note"><span class="qs-defs-note-ico" aria-hidden="true">⚠</span><span>${esc(typeof data.note === 'string' ? data.note : (data.note.text || ''))}</span></div>` : ''}
+        </div>`
       : '';
+    if (data.image) {
+      return `
+        <article class="qs-screen is-content is-defs has-media" data-qs-root data-type="content">
+          <div class="qs-defs">
+            <div class="qs-defs-left">
+              <header class="qs-defs-head">
+                ${data.kicker ? `<span class="qs-defs-kicker">${esc(data.kicker)}</span>` : ''}
+                <h2>${esc(data.title || '')}</h2>
+                ${data.body ? `<p>${esc(data.body)}</p>` : ''}
+              </header>
+              <div class="qs-defs-grid count-${items.length}">${cards}</div>
+            </div>
+            ${media}
+          </div>
+        </article>`;
+    }
     return `
-      <article class="qs-screen is-content is-defs${data.image ? ' has-media' : ''}" data-qs-root data-type="content">
+      <article class="qs-screen is-content is-defs" data-qs-root data-type="content">
         <div class="qs-defs">
           <header class="qs-defs-head">
             ${data.kicker ? `<span class="qs-defs-kicker">${esc(data.kicker)}</span>` : ''}
@@ -1095,7 +1432,6 @@
             ${data.body ? `<p>${esc(data.body)}</p>` : ''}
           </header>
           <div class="qs-defs-main">
-            ${media}
             <div class="qs-defs-grid count-${items.length}">${cards}</div>
           </div>
         </div>
@@ -1459,8 +1795,20 @@
     if (data.layout === 'flow') {
       return flowHTML(data);
     }
+    if (data.layout === 'route') {
+      return routeHTML(data);
+    }
     if (data.layout === 'alerts') {
       return alertsHTML(data);
+    }
+    if (data.layout === 'flipgrid') {
+      return flipgridHTML(data);
+    }
+    if (data.layout === 'actionsplit') {
+      return actionsplitHTML(data);
+    }
+    if (data.layout === 'command') {
+      return commandHTML(data);
     }
     if (data.layout === 'models') {
       return modelsHTML(data);
@@ -2064,8 +2412,46 @@
         <div class="qs-media qs-media-hero">
           ${mediaHTML(data)}
           <div class="qs-count" data-qs-count hidden>
-            <b data-qs-count-n></b>
-            <small>s</small>
+            <div class="qs-clock-wrap">
+              <div class="qs-clock-crown" aria-hidden="true"></div>
+              <svg class="qs-clock-svg" viewBox="0 0 160 160" aria-hidden="true">
+                <defs>
+                  <linearGradient id="qsClockGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#00e5dc"/>
+                    <stop offset="100%" stop-color="#a24dff"/>
+                  </linearGradient>
+                  <linearGradient id="qsClockLow" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ff3b5c"/>
+                    <stop offset="100%" stop-color="#fbbf24"/>
+                  </linearGradient>
+                </defs>
+                <circle class="qs-clock-bg" cx="80" cy="80" r="68"/>
+                <circle class="qs-clock-track" cx="80" cy="80" r="62"/>
+                <g class="qs-clock-ticks">
+                  <line x1="80" y1="14" x2="80" y2="22"/>
+                  <line x1="80" y1="138" x2="80" y2="146"/>
+                  <line x1="14" y1="80" x2="22" y2="80"/>
+                  <line x1="138" y1="80" x2="146" y2="80"/>
+                  <line x1="113" y1="22.8" x2="109" y2="29.8"/>
+                  <line x1="137.2" y1="47" x2="130.2" y2="51"/>
+                  <line x1="137.2" y1="113" x2="130.2" y2="109"/>
+                  <line x1="113" y1="137.2" x2="109" y2="130.2"/>
+                  <line x1="47" y1="137.2" x2="51" y2="130.2"/>
+                  <line x1="22.8" y1="113" x2="29.8" y2="109"/>
+                  <line x1="22.8" y1="47" x2="29.8" y2="51"/>
+                  <line x1="47" y1="22.8" x2="51" y2="29.8"/>
+                </g>
+                <circle class="qs-clock-ring" data-qs-clock-ring cx="80" cy="80" r="62" stroke-dasharray="389.56" stroke-dashoffset="0"/>
+                <g class="qs-clock-hand" data-qs-clock-hand>
+                  <line x1="80" y1="80" x2="80" y2="24"/>
+                  <circle cx="80" cy="24" r="3.5"/>
+                </g>
+              </svg>
+              <div class="qs-clock-val">
+                <b data-qs-count-n></b>
+                <small>s</small>
+              </div>
+            </div>
           </div>
           <div class="qs-result-banner" data-qs-result role="status" aria-live="polite" hidden>
             <span data-qs-result-text></span>
@@ -2188,6 +2574,7 @@
     else if (type === 'compare') html = compareHTML(this.data);
     else if (type === 'order') html = orderHTML(this.data);
     else if (type === 'match') html = matchHTML(this.data);
+    else if (type === 'game' && global.QSGames) html = global.QSGames.html(this.data);
     else if (type === 'sort') html = sortHTML(this.data);
     else if (type === 'console') html = consoleHTML(this.data);
     else if (type === 'quiz-intro') html = quizIntroHTML(this.data);
@@ -2205,7 +2592,7 @@
       (layout === 'board' && Array.isArray(this.data.phases) && this.data.phases.length) ||
       (layout === 'dicas' && Array.isArray(this.data.items) && this.data.items.length)
     ));
-    var gated = type === 'question' || type === 'order' || type === 'match' || type === 'sort' || type === 'console' || type === 'reflect' || type === 'compare' || lockedVideo || stepSequence;
+    var gated = type === 'game' || type === 'question' || type === 'order' || type === 'match' || type === 'sort' || type === 'console' || type === 'reflect' || type === 'compare' || lockedVideo || stepSequence;
     if (!gated) this.state.answered = true;
 
     if (type === 'video' && (this.data.embed || this.data.panda || this.data.youtube || this.data.video)) {
@@ -2215,6 +2602,7 @@
     if (type === 'compare') this._bindCompare();
     if (type === 'order') this._bindOrder();
     if (type === 'match') this._bindMatch();
+    if (type === 'game' && global.QSGames) global.QSGames.bind(this, { beep: beep, esc: esc });
     if (type === 'sort') this._bindSort();
     if (type === 'console') this._bindConsole();
     if (type === 'content' && this.data && this.data.steps && Array.isArray(this.data.items) && this.data.items.length) this._bindSteps();
@@ -2225,7 +2613,11 @@
     if (type === 'content' && this.data && this.data.layout === 'rail') this._bindRail();
     if (type === 'content' && this.data && this.data.layout === 'tiles') this._bindTiles();
     if (type === 'content' && this.data && this.data.layout === 'flow') this._bindFlow();
+    if (type === 'content' && this.data && this.data.layout === 'route') this._bindRoute();
     if (type === 'content' && this.data && this.data.layout === 'alerts') this._bindAlerts();
+    if (type === 'content' && this.data && this.data.layout === 'flipgrid') this._bindFlipgrid();
+    if (type === 'content' && this.data && this.data.layout === 'actionsplit') this._bindActionsplit();
+    if (type === 'content' && this.data && this.data.layout === 'command') this._bindCommand();
     if (type === 'content' && this.data && this.data.layout === 'board') this._bindBoard();
     if (type === 'content' && this.data && this.data.layout === 'dicas') this._bindDicas();
     if (type === 'content' && this.data && this.data.layout === 'fontes') this._bindFontes();
@@ -2264,16 +2656,30 @@
     var bar = this.el.querySelector('[data-qs-timer]');
     var countBox = this.el.querySelector('[data-qs-count]');
     var countN = this.el.querySelector('[data-qs-count-n]');
+    var clockRing = this.el.querySelector('[data-qs-clock-ring]');
+    var clockHand = this.el.querySelector('[data-qs-clock-hand]');
+    var CIRC = 389.56;
     var shown = -1;
     if (bar) bar.style.width = '100%';
     if (countBox) countBox.hidden = false;
+    function paintClock() {
+      var ratio = Math.max(0, Math.min(1, self._tLeft / self._tTot));
+      if (clockRing) clockRing.style.strokeDashoffset = String(CIRC * (1 - ratio));
+      if (clockHand) clockHand.style.transform = 'rotate(' + ((1 - ratio) * 360) + 'deg)';
+    }
     function paintCount() {
       var sec = Math.max(0, Math.ceil(self._tLeft));
       if (sec === shown) return;
       shown = sec;
       if (countN) countN.textContent = String(sec);
-      if (countBox) countBox.classList.toggle('is-low', sec > 0 && sec <= 5);
+      if (countBox) {
+        countBox.classList.toggle('is-low', sec > 0 && sec <= 5);
+        countBox.classList.remove('is-tick');
+        void countBox.offsetWidth;
+        countBox.classList.add('is-tick');
+      }
     }
+    paintClock();
     paintCount();
     this._tick = setInterval(function () {
       if (self.state.answered) {
@@ -2282,6 +2688,7 @@
       }
       self._tLeft -= 0.1;
       if (bar) bar.style.width = (Math.max(0, self._tLeft / self._tTot) * 100) + '%';
+      paintClock();
       paintCount();
       if (self._tLeft <= 0) {
         self._stopTimer();
@@ -3283,7 +3690,7 @@
     var hero = this.el.querySelector('[data-qs-mx-hero]');
     var rows = Array.prototype.slice.call(this.el.querySelectorAll('.qs-mx-row'));
     var hint = this.el.querySelector('[data-qs-mx-hint]');
-    var seen = { 0: 1 };
+    var seen = this.data && this.data.noHero ? {} : { 0: 1 };
     var total = items.length;
 
     function update() {
@@ -3499,6 +3906,176 @@
       });
     });
     paint(0);
+  };
+
+  QuestionScreen.prototype._bindRoute = function () {
+    var self = this;
+    var items = (this.data && this.data.items) || [];
+    var stops = Array.prototype.slice.call(this.el.querySelectorAll('[data-qs-rt]'));
+    var crumbs = Array.prototype.slice.call(this.el.querySelectorAll('[data-qs-rt-crumb]'));
+    var fill = this.el.querySelector('[data-qs-rt-fill]');
+    var badge = this.el.querySelector('[data-qs-rt-badge]');
+    var tag = this.el.querySelector('[data-qs-rt-tag]');
+    var ico = this.el.querySelector('[data-qs-rt-ico]');
+    var title = this.el.querySelector('[data-qs-rt-title]');
+    var text = this.el.querySelector('[data-qs-rt-text]');
+    var hint = this.el.querySelector('[data-qs-rt-hint]');
+    var prevBtn = this.el.querySelector('[data-qs-rt-prev]');
+    var nextBtn = this.el.querySelector('[data-qs-rt-next]');
+    var current = 0;
+    var seen = { 0: true };
+    var total = items.length;
+
+    function go(idx) {
+      if (idx < 0 || idx >= total) return;
+      current = idx;
+      var it = items[idx] || {};
+      seen[idx] = true;
+      stops.forEach(function (btn, j) {
+        var on = j === idx;
+        btn.classList.toggle('is-on', on);
+        btn.classList.toggle('is-done', j < idx);
+        if (seen[j]) btn.classList.add('is-seen');
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      crumbs.forEach(function (c, j) {
+        c.classList.toggle('is-on', j === idx);
+        c.classList.toggle('is-done', j < idx);
+      });
+      if (fill) {
+        var pct = total > 1 ? Math.round((idx / (total - 1)) * 100) : 100;
+        fill.style.width = pct + '%';
+      }
+      if (badge) badge.textContent = 'Etapa ' + (idx + 1) + ' de ' + total;
+      if (tag) {
+        tag.textContent = it.tag || '';
+        tag.style.display = it.tag ? '' : 'none';
+      }
+      if (ico) ico.textContent = it.icon || String(idx + 1);
+      if (title) title.textContent = it.title || '';
+      if (text) text.textContent = it.text || '';
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.disabled = idx >= total - 1;
+      var n = Object.keys(seen).length;
+      if (hint) {
+        hint.textContent = n >= total
+          ? 'Caminho completo! Pode seguir.'
+          : n + ' de ' + total + ' etapas';
+      }
+      if (n >= total && !self.state.answered) self._complete({ kind: 'route' });
+    }
+
+    stops.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        go(Number(btn.getAttribute('data-qs-rt')));
+      });
+    });
+    if (prevBtn) prevBtn.addEventListener('click', function () { go(current - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { go(current + 1); });
+    go(0);
+  };
+
+  QuestionScreen.prototype._bindCommand = function () {
+    var self = this;
+    var items = (this.data && this.data.items) || [];
+    var btns = Array.prototype.slice.call(this.el.querySelectorAll('[data-qs-cmd]'));
+    var panel = this.el.querySelector('[data-qs-cmd-panel]');
+    var pnum = this.el.querySelector('[data-qs-cmd-pnum]');
+    var ptitle = this.el.querySelector('[data-qs-cmd-ptitle]');
+    var ptext = this.el.querySelector('[data-qs-cmd-ptext]');
+    var prog = this.el.querySelector('[data-qs-cmd-prog]');
+    var seen = { 0: true };
+    var total = items.length;
+
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var idx = Number(btn.getAttribute('data-qs-cmd'));
+        var it = items[idx] || {};
+        var isCrit = it.tone === 'vermelho';
+        seen[idx] = true;
+        btns.forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle('is-on', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        btn.classList.add('is-seen');
+        if (panel) panel.classList.toggle('is-crit', isCrit);
+        if (pnum) pnum.textContent = it.icon || String(idx + 1);
+        if (ptitle) ptitle.textContent = it.title || '';
+        if (ptext) ptext.textContent = it.text || '';
+        var n = Object.keys(seen).length;
+        if (prog) prog.textContent = n + ' / ' + total;
+        if (n >= total && !self.state.answered) self._complete({ kind: 'command' });
+      });
+    });
+  };
+
+  QuestionScreen.prototype._bindActionsplit = function () {
+    var self = this;
+    var items = (this.data && this.data.items) || [];
+    var btns = Array.prototype.slice.call(this.el.querySelectorAll('[data-qs-as]'));
+    var panel = this.el.querySelector('[data-qs-as-panel]');
+    var badge = this.el.querySelector('[data-qs-as-badge]');
+    var pTitle = this.el.querySelector('[data-qs-as-title]');
+    var pText = this.el.querySelector('[data-qs-as-text]');
+    var prog = this.el.querySelector('[data-qs-as-prog]');
+    var seen = { 0: true };
+    var total = items.length;
+
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var idx = Number(btn.getAttribute('data-qs-as'));
+        var it = items[idx] || {};
+        var isAvoid = it.level === 'danger';
+        seen[idx] = true;
+        btns.forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle('is-on', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        btn.classList.add('is-seen');
+        if (panel) {
+          panel.classList.toggle('is-avoid', isAvoid);
+          panel.classList.toggle('is-do', !isAvoid);
+        }
+        if (badge) badge.textContent = isAvoid ? 'Evitar' : 'Fazer';
+        if (pTitle) pTitle.textContent = it.title || '';
+        if (pText) pText.textContent = it.text || '';
+        var n = Object.keys(seen).length;
+        if (prog) prog.textContent = n + ' / ' + total;
+        if (n >= total && !self.state.answered) self._complete({ kind: 'actionsplit' });
+      });
+    });
+  };
+
+  QuestionScreen.prototype._bindFlipgrid = function () {
+    var self = this;
+    var items = (this.data && this.data.items) || [];
+    var cards = Array.prototype.slice.call(this.el.querySelectorAll('[data-qs-fg]'));
+    var hint = this.el.querySelector('[data-qs-fg-hint]');
+    var seen = {};
+    var total = items.length;
+
+    function update() {
+      var n = Object.keys(seen).length;
+      if (hint) {
+        hint.textContent = n >= total
+          ? 'Todos os cartões conferidos. Pode seguir.'
+          : n + ' de ' + total + ' cartões conferidos';
+      }
+      if (n >= total && !self.state.answered) self._complete({ kind: 'flipgrid' });
+    }
+
+    cards.forEach(function (card) {
+      card.addEventListener('click', function () {
+        var i = Number(card.getAttribute('data-qs-fg'));
+        var flipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+        card.classList.add('is-seen');
+        seen[i] = true;
+        update();
+      });
+    });
   };
 
   QuestionScreen.prototype._bindAlerts = function () {

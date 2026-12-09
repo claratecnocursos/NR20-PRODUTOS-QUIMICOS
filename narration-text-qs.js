@@ -17,9 +17,9 @@
   // "100%" vira extenso para a voz não ler "por cento" errado.
   var HOME_TEXT = [
     'Segurança do Trabalho.',
-    'N R vinte e seis. Sinalização de segurança e produtos químicos.',
-    'Treinamento da N R vinte e seis: cores, rótulo e F D S, riscos e proteção, armazenamento, manuseio, descarte e emergência.',
-    'Três módulos completos.',
+    'N R vinte. Inflamáveis e combustíveis.',
+    'Treinamento da N R vinte: fundamentos e F D S, riscos e proteção, armazenamento e Firedetec, resíduos, derramamento e emergência.',
+    'Cinco módulos completos.',
     'Toque em iniciar o treinamento.'
   ].join(' ');
 
@@ -322,8 +322,8 @@
   // o menu tem uma gravação por situação: qual módulo está liberado agora.
   // 0 significa que todos já foram concluídos.
   function menuAudioKey(nextModule, variant) {
-    if (!nextModule) return 'menu-nr26-done';
-    return 'menu-nr26-' + nextModule + '-' + (variant || 'start');
+    if (!nextModule) return 'menu-nr20-done';
+    return 'menu-nr20-' + nextModule + '-' + (variant || 'start');
   }
 
   var MODULE_NUMS = ['', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete'];
@@ -335,7 +335,7 @@
     var n = MODULE_NUMS[moduleId] || String(moduleId);
     var total = MODULE_NUMS[mods.length] || String(mods.length);
     var finished = variant === 'done' || variant === 'done-first';
-    var parts = ['N R vinte e seis. Sinalização de segurança.'];
+    var parts = ['N R vinte. Inflamáveis e combustíveis.'];
     if (finished) parts.push('Você finalizou os módulos. Toque para revisar o Módulo ' + n + '.');
     else if (variant === 'review') parts.push('Este módulo já foi concluído. Você pode revisá-lo quando quiser.');
     else parts.push('Um módulo por vez. Ao concluir, o próximo é liberado.');
@@ -350,7 +350,7 @@
   function buildMenuText(session, nextModule) {
     var mods = (session && session.modules) || [];
     var parts = [
-      'N R vinte e seis. Sinalização de segurança.',
+      'N R vinte. Inflamáveis e combustíveis.',
       'Um módulo por vez. Ao concluir, o próximo é liberado.'
     ];
     if (nextModule) {
@@ -370,7 +370,7 @@
   }
 
   return {
-    HOME_KEY: 'home-nr26',
+    HOME_KEY: 'home-nr20',
     stripHtml: stripHtml,
     clean: clean,
     buildCatalog: buildCatalog,

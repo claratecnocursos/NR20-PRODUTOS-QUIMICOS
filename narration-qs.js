@@ -19,7 +19,7 @@
 
   var CONFIG = {
     audioDir: 'audios/',
-    audioVer: 'nr26-v2',
+    audioVer: 'nr20-v1',
 
     // espera curta: vários eventos juntos viram uma chamada só
     debounceMs: 300,
