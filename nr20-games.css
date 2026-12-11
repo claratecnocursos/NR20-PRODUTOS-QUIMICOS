@@ -1091,10 +1091,36 @@ html.qs-dark .g-pn-card { background: #241b3d; color: #fff; box-shadow: inset 4p
   .g-es-ico { left: 10px; width: 44px; height: 44px; margin-top: -22px; font-size: 24px; }
   .g-es-box p { font-size: 0.9rem; }
   .g-es-scanner { width: 92%; }
-  .g-lx-bins { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .g-lx-art { transform: scale(0.85); }
-  .g-pn-body { grid-template-columns: 1fr; }
-  .g-pn-slots { order: 2; }
+  .g-lx-stage { flex: 0 0 auto; gap: 10px; }
+  .g-lx-chute { flex: 0 0 auto; min-height: 86px; padding-bottom: 18px; }
+  .g-lx-item { max-width: 100%; }
+  .g-lx-item small { left: 50%; transform: translateX(-50%); font-size: 0.56rem; }
+  .g-lx-bins { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 6px; }
+  .g-lx-bin { justify-content: flex-start; }
+  .g-lx-art { transform: scale(0.85); transform-origin: top center; }
+  .g-lx-label { font-size: 0.72rem; }
+  .qs-screen.is-game.g-painel { overflow: hidden; padding: 12px 12px 10px; gap: 8px; }
+  .g-painel .g-head { flex-wrap: nowrap; align-items: center; gap: 8px; }
+  .g-painel .g-title { font-size: 1.02rem; line-height: 1.12; }
+  .g-pn-hud { padding: 3px 9px 3px 4px; gap: 6px; }
+  .g-pn-beacon { width: 22px; height: 22px; }
+  .g-pn-status { font-size: 0.6rem; letter-spacing: 0.08em; }
+  .g-pn-body { display: flex; flex-direction: column; gap: 8px; flex: 1 1 auto; min-height: 0; }
+  .g-pn-slots {
+    order: -1;
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    padding: 7px;
+    border-radius: 12px;
+    overflow: visible;
+  }
+  .g-pn-slot { justify-content: center; padding: 5px 4px; min-height: 0; gap: 0; }
+  .g-pn-slot span { display: none; }
+  .g-pn-cards { flex: 1 1 auto; justify-content: center; gap: 7px; overflow: visible; }
+  .g-pn-card { flex: 0 0 auto; max-height: none; min-height: 0; padding: 9px 12px; font-size: 0.78rem; line-height: 1.24; }
+  .g-pn-fb { flex: 0 0 auto; padding: 8px 12px; font-size: 0.78rem; }
   .g-fb { border-radius: 18px; flex-wrap: wrap; }
 }
 @media (prefers-reduced-motion: reduce) {

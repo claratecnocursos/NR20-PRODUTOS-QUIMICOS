@@ -1524,9 +1524,12 @@
     var agendado = false;
 
     function rolavel() {
-      var alvos = stage.querySelectorAll('[data-qs-root], .qs-panel, .qs-menu');
+      var alvos = stage.querySelectorAll('[data-qs-root], .qs-panel, .qs-panel-text, .qs-menu, .qs-defs, .qs-mx, .qs-tiles, .qs-al, .qs-lad, .qs-flow, .qs-pal, .qs-fg, .qs-rt, .qs-as, .qs-cmd, .qs-rail, .qs-fontes, .qs-dev, .qs-shell');
       for (var i = 0; i < alvos.length; i++) {
-        if (alvos[i].scrollHeight - alvos[i].clientHeight > FOLGA) return alvos[i];
+        var el = alvos[i];
+        if (el.scrollHeight - el.clientHeight <= FOLGA) continue;
+        var ov = getComputedStyle(el).overflowY;
+        if (ov === 'auto' || ov === 'scroll') return el;
       }
       return null;
     }
