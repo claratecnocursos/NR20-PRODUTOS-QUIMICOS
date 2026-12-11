@@ -604,7 +604,6 @@
       '<div class="g-lx-stage" data-lx-stage>' +
         '<div class="g-lx-chute">' +
           '<div class="g-lx-item" data-lx-item tabindex="0">' +
-            '<span class="g-lx-item-ico" data-lx-ico aria-hidden="true"></span>' +
             '<b data-lx-text></b>' +
             '<small aria-hidden="true">arraste ou toque na lixeira</small>' +
           '</div>' +
@@ -623,7 +622,7 @@
     var items = shuffle(ctx.data.items || []);
     var bins = ctx.data.bins || [];
     var i = 0, hits = 0, busy = true;
-    var item = $(root, '[data-lx-item]'), itxt = $(root, '[data-lx-text]'), iico = $(root, '[data-lx-ico]');
+    var item = $(root, '[data-lx-item]'), itxt = $(root, '[data-lx-text]');
     var count = $(root, '[data-lx-count]'), score = $(root, '[data-lx-score]'), fb = $(root, '[data-lx-fb]');
     var binEls = $$(root, '[data-lx-bin]');
     var drag = null;
@@ -643,7 +642,6 @@
       reflow(item);
       item.style.transition = '';
       itxt.textContent = it.text;
-      iico.innerHTML = icon(it.icon || 'trash');
       item.classList.add('is-in');
       count.textContent = (i + 1) + '/' + items.length;
       binEls.forEach(function (b) { b.classList.remove('is-hint', 'is-wrong', 'is-open', 'is-hit'); b.disabled = false; });

@@ -824,9 +824,11 @@ html.qs-dark .qs-fig-card { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.18), 0 1
   z-index: 5;
   display: flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   gap: 12px;
   max-width: min(92%, 520px);
-  padding: 12px 22px 12px 12px;
+  padding: 16px 26px;
   border-radius: 18px;
   background: #fff;
   box-shadow: 0 0 0 2px #e3e8ef, 0 16px 28px rgba(22, 10, 51, 0.18);
@@ -849,7 +851,7 @@ html.qs-dark .qs-fig-card { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.18), 0 1
   font-size: 36px;
 }
 .g-lx-item b { display: block; font-family: var(--qs-font-h); font-weight: 900; font-size: clamp(1rem, 2.1vw, 1.3rem); line-height: 1.2; color: #160a33; }
-.g-lx-item small { position: absolute; left: 86px; bottom: -18px; font-family: var(--qs-font-h); font-size: 0.62rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #8a93a3; white-space: nowrap; }
+.g-lx-item small { position: absolute; left: 50%; transform: translateX(-50%); bottom: -18px; font-family: var(--qs-font-h); font-size: 0.62rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #8a93a3; white-space: nowrap; }
 .g-lx-item.is-drag small, .g-lx-item.is-flying small { display: none; }
 .g-lx-bins { flex: 0 0 auto; display: grid; gap: 8px; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); align-items: end; }
 .g-lx-bins.count-4 { --n: 4; } .g-lx-bins.count-5 { --n: 5; } .g-lx-bins.count-6 { --n: 6; }
